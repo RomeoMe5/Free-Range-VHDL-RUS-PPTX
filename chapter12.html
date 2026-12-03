@@ -1,0 +1,1332 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Глава 12. Циклы – Задания к книге «VHDL без ограничений»</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">VHDL · задания к книге</a>
+</header>
+<main class="container">
+  
+<a class="btn small" href="index.html">← Все главы</a>
+<h1>Глава 12. Циклы</h1>
+<div class="test-layout">
+  <aside class="test-side">
+    <div class="sticky">
+      <div class="score" id="score">Отвечено: 0 / 21</div>
+      <div class="qnav" id="qnav">
+        <a href="#q1" data-n="1">1</a><a href="#q2" data-n="2">2</a><a href="#q3" data-n="3">3</a><a href="#q4" data-n="4">4</a><a href="#q5" data-n="5">5</a><a href="#q6" data-n="6">6</a><a href="#q7" data-n="7">7</a><a href="#q8" data-n="8">8</a><a href="#q9" data-n="9">9</a><a href="#q10" data-n="10">10</a><a href="#q11" data-n="11">11</a><a href="#q12" data-n="12">12</a><a href="#q13" data-n="13">13</a><a href="#q14" data-n="14">14</a><a href="#q15" data-n="15">15</a><a href="#q16" data-n="16">16</a><a href="#q17" data-n="17">17</a><a href="#q18" data-n="18">18</a><a href="#q19" data-n="19">19</a><a href="#q20" data-n="20">20</a><a href="#q21" data-n="21">21</a>
+      </div>
+      <div class="btn-col">
+        <button class="btn" id="check-all">Проверить все</button>
+        <button class="btn" id="reset-all">Сбросить ответы</button>
+      </div>
+    </div>
+  </aside>
+  <div>
+    <div class="questions">
+      <article class="q card qtype-single" id="q1" data-n="1" data-qtype="single"
+         data-correct='[2]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">1.</span> Число итераций цикла for</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Сколько раз выполнится тело цикла <code>for i in 0 to 2 loop</code>?</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q1" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">2</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q1" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">4</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q1" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">3</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">3</div>
+    
+    
+    <div class="explanation">Если диапазон пуст (например, 5 to 2), тело не выполняется ни разу.</div>
+    
+  </div>
+</article><article class="q card qtype-single" id="q2" data-n="2" data-qtype="single"
+         data-correct='[3]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">2.</span> Число итераций цикла for</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Сколько раз выполнится тело цикла <code>for i in 1 downto 6 loop</code>?</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q2" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">5</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q2" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">1</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q2" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">6</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q2" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">0</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">0</div>
+    
+    
+    <div class="explanation">Если диапазон пуст (например, 5 to 2), тело не выполняется ни разу.</div>
+    
+  </div>
+</article><article class="q card qtype-single" id="q3" data-n="3" data-qtype="single"
+         data-correct='[0]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">3.</span> Число итераций цикла for</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Сколько раз выполнится тело цикла <code>for i in 1 to 8 loop</code>?</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q3" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">8</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q3" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">9</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q3" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">7</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">8</div>
+    
+    
+    <div class="explanation">Если диапазон пуст (например, 5 to 2), тело не выполняется ни разу.</div>
+    
+  </div>
+</article><article class="q card qtype-code" id="q4" data-n="4" data-qtype="code"
+         data-correct='[]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">4.</span> Комбинационная схема с циклом for</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Разработайте модель, которая с помощью цикла for вычисляет бит четности Y (XOR всех разрядов X) для 8-разрядного входа X.</div>
+
+  
+
+  
+
+  
+    <textarea class="user-answer mono" rows="10"
+              placeholder="Напишите код VHDL"></textarea>
+  
+
+  <div class="q-actions">
+    
+    <button class="btn small" data-act="reveal">Показать эталон</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <pre class="code vhdl">library IEEE;
+use IEEE.std_logic_1164.all;
+
+entity loop_parity is
+    port ( X : in  std_logic_vector(7 downto 0);
+           Y : out std_logic);
+end loop_parity;
+
+architecture behav of loop_parity is
+begin
+    proc: process (X)
+        variable t : std_logic;
+    begin
+        t := &#39;0&#39;;
+        for i in 0 to 7 loop
+            t := t xor X(i);
+        end loop;
+        Y &lt;= t;
+    end process proc;
+end behav;</pre>
+    
+    
+    
+    
+      <div class="self-grade">
+        <span>Самооценка:</span>
+        <button class="btn small ok" data-act="self-ok">Ответ верный</button>
+        <button class="btn small bad" data-act="self-bad">Ответ неверный</button>
+      </div>
+    
+  </div>
+</article><article class="q card qtype-code" id="q5" data-n="5" data-qtype="code"
+         data-correct='[]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">5.</span> Комбинационная схема с циклом for</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Разработайте модель, которая с помощью цикла for подсчитывает количество единиц во входном векторе X и выдает его на выход CNT (тип integer range 0 to N) для 4-разрядного входа X.</div>
+
+  
+
+  
+
+  
+    <textarea class="user-answer mono" rows="10"
+              placeholder="Напишите код VHDL"></textarea>
+  
+
+  <div class="q-actions">
+    
+    <button class="btn small" data-act="reveal">Показать эталон</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <pre class="code vhdl">library IEEE;
+use IEEE.std_logic_1164.all;
+
+entity loop_ones is
+    port ( X : in  std_logic_vector(3 downto 0);
+           CNT : out integer range 0 to 4);
+end loop_ones;
+
+architecture behav of loop_ones is
+begin
+    proc: process (X)
+        variable c : integer range 0 to 4;
+    begin
+        c := 0;
+        for i in 0 to 3 loop
+            if (X(i) = &#39;1&#39;) then
+                c := c + 1;
+            end if;
+        end loop;
+        CNT &lt;= c;
+    end process proc;
+end behav;</pre>
+    
+    
+    
+    
+      <div class="self-grade">
+        <span>Самооценка:</span>
+        <button class="btn small ok" data-act="self-ok">Ответ верный</button>
+        <button class="btn small bad" data-act="self-bad">Ответ неверный</button>
+      </div>
+    
+  </div>
+</article><article class="q card qtype-code" id="q6" data-n="6" data-qtype="code"
+         data-correct='[]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">6.</span> Комбинационная схема с циклом for</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Разработайте модель, которая с помощью цикла for выдает Y = &#39;1&#39;, если все разряды X равны &#39;1&#39; (используйте exit при первом нуле) для 4-разрядного входа X.</div>
+
+  
+
+  
+
+  
+    <textarea class="user-answer mono" rows="10"
+              placeholder="Напишите код VHDL"></textarea>
+  
+
+  <div class="q-actions">
+    
+    <button class="btn small" data-act="reveal">Показать эталон</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <pre class="code vhdl">library IEEE;
+use IEEE.std_logic_1164.all;
+
+entity loop_allones is
+    port ( X : in  std_logic_vector(3 downto 0);
+           Y : out std_logic);
+end loop_allones;
+
+architecture behav of loop_allones is
+begin
+    proc: process (X)
+        variable t : std_logic;
+    begin
+        t := &#39;1&#39;;
+        for i in 0 to 3 loop
+            if (X(i) = &#39;0&#39;) then
+                t := &#39;0&#39;;
+                exit;
+            end if;
+        end loop;
+        Y &lt;= t;
+    end process proc;
+end behav;</pre>
+    
+    
+    
+    
+      <div class="self-grade">
+        <span>Самооценка:</span>
+        <button class="btn small ok" data-act="self-ok">Ответ верный</button>
+        <button class="btn small bad" data-act="self-bad">Ответ неверный</button>
+      </div>
+    
+  </div>
+</article><article class="q card qtype-single" id="q7" data-n="7" data-qtype="single"
+         data-correct='[0]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">7.</span> Результат выполнения цикла</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Какое значение будет у переменной fib_sum после завершения цикла?</div>
+
+  
+
+  <pre class="code vhdl">constant max_fib : integer := 500;
+variable fib_sum : integer := 1;
+variable tmp_sum : integer := 0;
+...
+while (fib_sum &lt; max_fib) loop
+    fib_sum := fib_sum + tmp_sum;
+    tmp_sum := fib_sum;
+end loop;
+-- значение fib_sum?</pre>
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q7" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">512</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q7" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">511</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q7" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">513</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q7" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">256</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">512</div>
+    
+    
+    
+    
+  </div>
+</article><article class="q card qtype-single" id="q8" data-n="8" data-qtype="single"
+         data-correct='[0]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">8.</span> Результат выполнения цикла</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Какое значение будет у переменной s после завершения цикла?</div>
+
+  
+
+  <pre class="code vhdl">variable s : integer := 0;
+...
+for i in 4 to 29 loop
+    if (i mod 2 = 0) then
+        next;
+    end if;
+    s := s + i;
+end loop;</pre>
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q8" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">221</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q8" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">223</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q8" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">222</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q8" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">220</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">221</div>
+    
+    
+    
+    
+  </div>
+</article><article class="q card qtype-single" id="q9" data-n="9" data-qtype="single"
+         data-correct='[3]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">9.</span> Результат выполнения цикла</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Какое значение будет у переменной my_sum после завершения цикла?</div>
+
+  
+
+  <pre class="code vhdl">variable my_sum : integer := 0;
+...
+for cnt_val in 0 to 45 loop
+    if (my_sum = 25) then
+        next;
+    end if;
+    my_sum := my_sum + 1;
+end loop;</pre>
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q9" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">24</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q9" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">26</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q9" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">27</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q9" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">25</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">25</div>
+    
+    
+    
+    
+  </div>
+</article><article class="q card qtype-multi" id="q10" data-n="10" data-qtype="multi"
+         data-correct='[0, 1, 2]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">10.</span> Выбор всех верных утверждений (глава 12)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Выберите ВСЕ верные утверждения.</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="checkbox" name="q10" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Индексная переменная цикла for объявляется неявно.</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="checkbox" name="q10" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Цикл for может перебирать значения в обратном порядке с помощью downto.</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="checkbox" name="q10" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">exit полностью завершает выполнение цикла.</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="checkbox" name="q10" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">Шаг индекса цикла for можно задать произвольным, например 2.</span>
+        </label>
+      
+        <label class="opt" data-i="4">
+          <input type="checkbox" name="q10" value="4">
+          <span class="opt-letter">Д</span>
+          <span class="opt-text ">Индексной переменной цикла for можно присвоить новое значение внутри тела.</span>
+        </label>
+      
+    </div>
+    <div class="hint">Выберите все правильные ответы.</div>
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Цикл for может перебирать значения в обратном порядке с помощью downto.; exit полностью завершает выполнение цикла.; Индексная переменная цикла for объявляется неявно.</div>
+    
+    
+    <div class="explanation">«Цикл for может перебирать значения в обратном порядке с помощью downto.» – верно
+«exit полностью завершает выполнение цикла.» – верно
+«Индексная переменная цикла for объявляется неявно.» – верно
+«Индексной переменной цикла for можно присвоить новое значение внутри тела.» – неверно
+«Шаг индекса цикла for можно задать произвольным, например 2.» – неверно: Индекс меняется с шагом 1.</div>
+    
+  </div>
+</article><article class="q card qtype-multi" id="q11" data-n="11" data-qtype="multi"
+         data-correct='[4]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">11.</span> Выбор всех верных утверждений (глава 12)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Выберите ВСЕ верные утверждения.</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="checkbox" name="q11" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Шаг индекса цикла for можно задать произвольным, например 2.</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="checkbox" name="q11" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Индексной переменной цикла for можно присвоить новое значение внутри тела.</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="checkbox" name="q11" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">next завершает выполнение всего цикла.</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="checkbox" name="q11" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">В цикле while индекс увеличивается автоматически.</span>
+        </label>
+      
+        <label class="opt" data-i="4">
+          <input type="checkbox" name="q11" value="4">
+          <span class="opt-letter">Д</span>
+          <span class="opt-text ">Циклы for и while могут использоваться только внутри процессов (и подпрограмм).</span>
+        </label>
+      
+    </div>
+    <div class="hint">Выберите все правильные ответы.</div>
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Циклы for и while могут использоваться только внутри процессов (и подпрограмм).</div>
+    
+    
+    <div class="explanation">«Циклы for и while могут использоваться только внутри процессов (и подпрограмм).» – верно
+«next завершает выполнение всего цикла.» – неверно: next переходит к следующей итерации.
+«Шаг индекса цикла for можно задать произвольным, например 2.» – неверно: Индекс меняется с шагом 1.
+«Индексной переменной цикла for можно присвоить новое значение внутри тела.» – неверно
+«В цикле while индекс увеличивается автоматически.» – неверно: У while нет индекса.</div>
+    
+  </div>
+</article><article class="q card qtype-multi" id="q12" data-n="12" data-qtype="multi"
+         data-correct='[2]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">12.</span> Выбор всех верных утверждений (глава 12)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Выберите ВСЕ верные утверждения.</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="checkbox" name="q12" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Индексной переменной цикла for можно присвоить новое значение внутри тела.</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="checkbox" name="q12" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">next завершает выполнение всего цикла.</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="checkbox" name="q12" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">exit полностью завершает выполнение цикла.</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="checkbox" name="q12" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">В цикле while индекс увеличивается автоматически.</span>
+        </label>
+      
+        <label class="opt" data-i="4">
+          <input type="checkbox" name="q12" value="4">
+          <span class="opt-letter">Д</span>
+          <span class="opt-text ">Шаг индекса цикла for можно задать произвольным, например 2.</span>
+        </label>
+      
+    </div>
+    <div class="hint">Выберите все правильные ответы.</div>
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">exit полностью завершает выполнение цикла.</div>
+    
+    
+    <div class="explanation">«exit полностью завершает выполнение цикла.» – верно
+«Шаг индекса цикла for можно задать произвольным, например 2.» – неверно: Индекс меняется с шагом 1.
+«В цикле while индекс увеличивается автоматически.» – неверно: У while нет индекса.
+«next завершает выполнение всего цикла.» – неверно: next переходит к следующей итерации.
+«Индексной переменной цикла for можно присвоить новое значение внутри тела.» – неверно</div>
+    
+  </div>
+</article><article class="q card qtype-single" id="q13" data-n="13" data-qtype="single"
+         data-correct='[0]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">13.</span> Выбор неверного утверждения (глава 12)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Выберите НЕВЕРНОЕ утверждение.</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q13" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Шаг индекса цикла for можно задать произвольным, например 2.</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q13" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Индексная переменная цикла for объявляется неявно.</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q13" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">exit полностью завершает выполнение цикла.</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q13" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">Циклы for и while могут использоваться только внутри процессов (и подпрограмм).</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Шаг индекса цикла for можно задать произвольным, например 2.</div>
+    
+    
+    <div class="explanation">Индекс меняется с шагом 1.</div>
+    
+  </div>
+</article><article class="q card qtype-single" id="q14" data-n="14" data-qtype="single"
+         data-correct='[3]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">14.</span> Выбор неверного утверждения (глава 12)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Выберите НЕВЕРНОЕ утверждение.</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q14" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Индексная переменная цикла for объявляется неявно.</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q14" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Циклы for и while могут использоваться только внутри процессов (и подпрограмм).</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q14" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">exit полностью завершает выполнение цикла.</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q14" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">В цикле while индекс увеличивается автоматически.</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">В цикле while индекс увеличивается автоматически.</div>
+    
+    
+    <div class="explanation">У while нет индекса.</div>
+    
+  </div>
+</article><article class="q card qtype-single" id="q15" data-n="15" data-qtype="single"
+         data-correct='[2]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">15.</span> Выбор неверного утверждения (глава 12)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Выберите НЕВЕРНОЕ утверждение.</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q15" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Циклы for и while могут использоваться только внутри процессов (и подпрограмм).</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q15" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">exit полностью завершает выполнение цикла.</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q15" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">next завершает выполнение всего цикла.</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q15" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">Индексная переменная цикла for объявляется неявно.</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">next завершает выполнение всего цикла.</div>
+    
+    
+    <div class="explanation">next переходит к следующей итерации.</div>
+    
+  </div>
+</article><article class="q card qtype-single" id="q16" data-n="16" data-qtype="single"
+         data-correct='[0]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">16.</span> Выбор верного утверждения (глава 12)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Выберите ВЕРНОЕ утверждение.</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q16" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Циклы for и while могут использоваться только внутри процессов (и подпрограмм).</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q16" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Индексной переменной цикла for можно присвоить новое значение внутри тела.</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q16" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">Шаг индекса цикла for можно задать произвольным, например 2.</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q16" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">next завершает выполнение всего цикла.</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Циклы for и while могут использоваться только внутри процессов (и подпрограмм).</div>
+    
+    
+    
+    
+  </div>
+</article><article class="q card qtype-single" id="q17" data-n="17" data-qtype="single"
+         data-correct='[3]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">17.</span> Выбор верного утверждения (глава 12)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Выберите ВЕРНОЕ утверждение.</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q17" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Индексной переменной цикла for можно присвоить новое значение внутри тела.</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q17" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Шаг индекса цикла for можно задать произвольным, например 2.</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q17" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">next завершает выполнение всего цикла.</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q17" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">Цикл for может перебирать значения в обратном порядке с помощью downto.</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Цикл for может перебирать значения в обратном порядке с помощью downto.</div>
+    
+    
+    
+    
+  </div>
+</article><article class="q card qtype-single" id="q18" data-n="18" data-qtype="single"
+         data-correct='[0]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">18.</span> Выбор верного утверждения (глава 12)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Выберите ВЕРНОЕ утверждение.</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q18" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">exit полностью завершает выполнение цикла.</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q18" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Индексной переменной цикла for можно присвоить новое значение внутри тела.</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q18" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">Шаг индекса цикла for можно задать произвольным, например 2.</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q18" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">next завершает выполнение всего цикла.</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">exit полностью завершает выполнение цикла.</div>
+    
+    
+    
+    
+  </div>
+</article><article class="q card qtype-truefalse" id="q19" data-n="19" data-qtype="truefalse"
+         data-correct='[0]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">19.</span> Верно/неверно (глава 12)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Верно ли утверждение?
+«Циклы for и while могут использоваться только внутри процессов (и подпрограмм).»</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q19" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Верно</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q19" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Неверно</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Верно</div>
+    
+    
+    <div class="explanation">Утверждение верно.</div>
+    
+  </div>
+</article><article class="q card qtype-truefalse" id="q20" data-n="20" data-qtype="truefalse"
+         data-correct='[1]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">20.</span> Верно/неверно (глава 12)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Верно ли утверждение?
+«Шаг индекса цикла for можно задать произвольным, например 2.»</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q20" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Верно</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q20" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Неверно</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Неверно</div>
+    
+    
+    <div class="explanation">Индекс меняется с шагом 1.</div>
+    
+  </div>
+</article><article class="q card qtype-truefalse" id="q21" data-n="21" data-qtype="truefalse"
+         data-correct='[0]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">21.</span> Верно/неверно (глава 12)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Верно ли утверждение?
+«Цикл for может перебирать значения в обратном порядке с помощью downto.»</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q21" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Верно</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q21" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Неверно</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Верно</div>
+    
+    
+    <div class="explanation">Утверждение верно.</div>
+    
+  </div>
+</article>
+    </div>
+    <nav class="pager">
+      <a class="btn" href="chapter11.html">← Глава 11</a>
+      <a class="btn" href="chapter13.html">Глава 13 →</a>
+    </nav>
+  </div>
+</div>
+
+</main>
+<footer class="footer">Задания для самопроверки к книге «VHDL без ограничений»</footer>
+<script src="app.js"></script>
+<script>initTest();</script>
+</body>
+</html>

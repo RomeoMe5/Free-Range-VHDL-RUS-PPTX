@@ -1,0 +1,2520 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Глава 11. Объекты данных – Задания к книге «VHDL без ограничений»</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">VHDL · задания к книге</a>
+</header>
+<main class="container">
+  
+<a class="btn small" href="index.html">← Все главы</a>
+<h1>Глава 11. Объекты данных</h1>
+<div class="test-layout">
+  <aside class="test-side">
+    <div class="sticky">
+      <div class="score" id="score">Отвечено: 0 / 39</div>
+      <div class="qnav" id="qnav">
+        <a href="#q1" data-n="1">1</a><a href="#q2" data-n="2">2</a><a href="#q3" data-n="3">3</a><a href="#q4" data-n="4">4</a><a href="#q5" data-n="5">5</a><a href="#q6" data-n="6">6</a><a href="#q7" data-n="7">7</a><a href="#q8" data-n="8">8</a><a href="#q9" data-n="9">9</a><a href="#q10" data-n="10">10</a><a href="#q11" data-n="11">11</a><a href="#q12" data-n="12">12</a><a href="#q13" data-n="13">13</a><a href="#q14" data-n="14">14</a><a href="#q15" data-n="15">15</a><a href="#q16" data-n="16">16</a><a href="#q17" data-n="17">17</a><a href="#q18" data-n="18">18</a><a href="#q19" data-n="19">19</a><a href="#q20" data-n="20">20</a><a href="#q21" data-n="21">21</a><a href="#q22" data-n="22">22</a><a href="#q23" data-n="23">23</a><a href="#q24" data-n="24">24</a><a href="#q25" data-n="25">25</a><a href="#q26" data-n="26">26</a><a href="#q27" data-n="27">27</a><a href="#q28" data-n="28">28</a><a href="#q29" data-n="29">29</a><a href="#q30" data-n="30">30</a><a href="#q31" data-n="31">31</a><a href="#q32" data-n="32">32</a><a href="#q33" data-n="33">33</a><a href="#q34" data-n="34">34</a><a href="#q35" data-n="35">35</a><a href="#q36" data-n="36">36</a><a href="#q37" data-n="37">37</a><a href="#q38" data-n="38">38</a><a href="#q39" data-n="39">39</a>
+      </div>
+      <div class="btn-col">
+        <button class="btn" id="check-all">Проверить все</button>
+        <button class="btn" id="reset-all">Сбросить ответы</button>
+      </div>
+    </div>
+  </aside>
+  <div>
+    <div class="questions">
+      <article class="q card qtype-single" id="q1" data-n="1" data-qtype="single"
+         data-correct='[0]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">1.</span> Делитель частоты (пример 26)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">В делителе частоты из примера 26 константа max_count = 4, частота clk = 50 МГц, div_en = &#39;1&#39;. Какова частота сигнала sclk?</div>
+
+  
+
+  <pre class="code vhdl">my_div: process (clk, div_en)
+    variable div_count : my_count := 0;
+begin
+    if (div_en = &#39;0&#39;) then
+        div_count := 0;
+        tmp_sclk &lt;= &#39;0&#39;;
+    elsif (rising_edge(clk)) then
+        if (div_count = max_count) then
+            tmp_sclk &lt;= not tmp_sclk;
+            div_count := 0;
+        else
+            div_count := div_count + 1;
+        end if;
+    end if;
+end process my_div;</pre>
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q1" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">5 МГц</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q1" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">6.25 МГц</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q1" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">10 МГц</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q1" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">4.16667 МГц</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">5 МГц</div>
+    
+    
+    <div class="explanation">tmp_sclk переключается каждые 5 тактов, период sclk = 10 тактов clk.</div>
+    
+  </div>
+</article><article class="q card qtype-single" id="q2" data-n="2" data-qtype="single"
+         data-correct='[1]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">2.</span> Делитель частоты (пример 26)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">В делителе частоты из примера 26 константа max_count = 6, частота clk = 25 МГц, div_en = &#39;1&#39;. Какова частота сигнала sclk?</div>
+
+  
+
+  <pre class="code vhdl">my_div: process (clk, div_en)
+    variable div_count : my_count := 0;
+begin
+    if (div_en = &#39;0&#39;) then
+        div_count := 0;
+        tmp_sclk &lt;= &#39;0&#39;;
+    elsif (rising_edge(clk)) then
+        if (div_count = max_count) then
+            tmp_sclk &lt;= not tmp_sclk;
+            div_count := 0;
+        else
+            div_count := div_count + 1;
+        end if;
+    end if;
+end process my_div;</pre>
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q2" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">3.57143 МГц</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q2" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">1.78571 МГц</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q2" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">1.5625 МГц</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q2" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">2.08333 МГц</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">1.78571 МГц</div>
+    
+    
+    <div class="explanation">tmp_sclk переключается каждые 7 тактов, период sclk = 14 тактов clk.</div>
+    
+  </div>
+</article><article class="q card qtype-single" id="q3" data-n="3" data-qtype="single"
+         data-correct='[2]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">3.</span> Делитель частоты (пример 26)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">В делителе частоты из примера 26 константа max_count = 2, частота clk = 125 МГц, div_en = &#39;1&#39;. Какова частота сигнала sclk?</div>
+
+  
+
+  <pre class="code vhdl">my_div: process (clk, div_en)
+    variable div_count : my_count := 0;
+begin
+    if (div_en = &#39;0&#39;) then
+        div_count := 0;
+        tmp_sclk &lt;= &#39;0&#39;;
+    elsif (rising_edge(clk)) then
+        if (div_count = max_count) then
+            tmp_sclk &lt;= not tmp_sclk;
+            div_count := 0;
+        else
+            div_count := div_count + 1;
+        end if;
+    end if;
+end process my_div;</pre>
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q3" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">15.625 МГц</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q3" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">31.25 МГц</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q3" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">20.8333 МГц</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q3" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">41.6667 МГц</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">20.8333 МГц</div>
+    
+    
+    <div class="explanation">tmp_sclk переключается каждые 3 тактов, период sclk = 6 тактов clk.</div>
+    
+  </div>
+</article><article class="q card qtype-code" id="q4" data-n="4" data-qtype="code"
+         data-correct='[]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">4.</span> Написать делитель частоты</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Разработайте делитель частоты, уменьшающий частоту входного сигнала clk в 6 раз. При div_en = &#39;0&#39; выход sclk равен &#39;0&#39;, счет сбрасывается. Используйте пользовательский целочисленный тип для счетчика и константу max_count (по аналогии с примером 26).</div>
+
+  
+
+  
+
+  
+    <textarea class="user-answer mono" rows="10"
+              placeholder="Напишите код VHDL"></textarea>
+  
+
+  <div class="q-actions">
+    
+    <button class="btn small" data-act="reveal">Показать эталон</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <pre class="code vhdl">library IEEE;
+use IEEE.std_logic_1164.all;
+
+entity clk_div is
+    port ( clk    : in  std_logic;
+           div_en : in  std_logic;
+           sclk   : out std_logic);
+end clk_div;
+
+architecture my_clk_div of clk_div is
+    type my_count is range 0 to 2;
+    constant max_count : my_count := 2;
+    signal tmp_sclk : std_logic;
+begin
+    my_div: process (clk, div_en)
+        variable div_count : my_count := 0;
+    begin
+        if (div_en = &#39;0&#39;) then
+            div_count := 0;
+            tmp_sclk &lt;= &#39;0&#39;;
+        elsif (rising_edge(clk)) then
+            if (div_count = max_count) then
+                tmp_sclk &lt;= not tmp_sclk;
+                div_count := 0;
+            else
+                div_count := div_count + 1;
+            end if;
+        end if;
+    end process my_div;
+    sclk &lt;= tmp_sclk;
+end my_clk_div;</pre>
+    
+    
+    <div class="explanation">max_count = 6 / 2 − 1 = 2.</div>
+    
+      <div class="self-grade">
+        <span>Самооценка:</span>
+        <button class="btn small ok" data-act="self-ok">Ответ верный</button>
+        <button class="btn small bad" data-act="self-bad">Ответ неверный</button>
+      </div>
+    
+  </div>
+</article><article class="q card qtype-code" id="q5" data-n="5" data-qtype="code"
+         data-correct='[]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">5.</span> Написать делитель частоты</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Разработайте делитель частоты, уменьшающий частоту входного сигнала clk в 8 раз. При div_en = &#39;0&#39; выход sclk равен &#39;0&#39;, счет сбрасывается. Используйте пользовательский целочисленный тип для счетчика и константу max_count (по аналогии с примером 26).</div>
+
+  
+
+  
+
+  
+    <textarea class="user-answer mono" rows="10"
+              placeholder="Напишите код VHDL"></textarea>
+  
+
+  <div class="q-actions">
+    
+    <button class="btn small" data-act="reveal">Показать эталон</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <pre class="code vhdl">library IEEE;
+use IEEE.std_logic_1164.all;
+
+entity clk_div is
+    port ( clk    : in  std_logic;
+           div_en : in  std_logic;
+           sclk   : out std_logic);
+end clk_div;
+
+architecture my_clk_div of clk_div is
+    type my_count is range 0 to 3;
+    constant max_count : my_count := 3;
+    signal tmp_sclk : std_logic;
+begin
+    my_div: process (clk, div_en)
+        variable div_count : my_count := 0;
+    begin
+        if (div_en = &#39;0&#39;) then
+            div_count := 0;
+            tmp_sclk &lt;= &#39;0&#39;;
+        elsif (rising_edge(clk)) then
+            if (div_count = max_count) then
+                tmp_sclk &lt;= not tmp_sclk;
+                div_count := 0;
+            else
+                div_count := div_count + 1;
+            end if;
+        end if;
+    end process my_div;
+    sclk &lt;= tmp_sclk;
+end my_clk_div;</pre>
+    
+    
+    <div class="explanation">max_count = 8 / 2 − 1 = 3.</div>
+    
+      <div class="self-grade">
+        <span>Самооценка:</span>
+        <button class="btn small ok" data-act="self-ok">Ответ верный</button>
+        <button class="btn small bad" data-act="self-bad">Ответ неверный</button>
+      </div>
+    
+  </div>
+</article><article class="q card qtype-code" id="q6" data-n="6" data-qtype="code"
+         data-correct='[]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">6.</span> Написать делитель частоты</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Разработайте делитель частоты, уменьшающий частоту входного сигнала clk в 10 раз. При div_en = &#39;0&#39; выход sclk равен &#39;0&#39;, счет сбрасывается. Используйте пользовательский целочисленный тип для счетчика и константу max_count (по аналогии с примером 26).</div>
+
+  
+
+  
+
+  
+    <textarea class="user-answer mono" rows="10"
+              placeholder="Напишите код VHDL"></textarea>
+  
+
+  <div class="q-actions">
+    
+    <button class="btn small" data-act="reveal">Показать эталон</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <pre class="code vhdl">library IEEE;
+use IEEE.std_logic_1164.all;
+
+entity clk_div is
+    port ( clk    : in  std_logic;
+           div_en : in  std_logic;
+           sclk   : out std_logic);
+end clk_div;
+
+architecture my_clk_div of clk_div is
+    type my_count is range 0 to 4;
+    constant max_count : my_count := 4;
+    signal tmp_sclk : std_logic;
+begin
+    my_div: process (clk, div_en)
+        variable div_count : my_count := 0;
+    begin
+        if (div_en = &#39;0&#39;) then
+            div_count := 0;
+            tmp_sclk &lt;= &#39;0&#39;;
+        elsif (rising_edge(clk)) then
+            if (div_count = max_count) then
+                tmp_sclk &lt;= not tmp_sclk;
+                div_count := 0;
+            else
+                div_count := div_count + 1;
+            end if;
+        end if;
+    end process my_div;
+    sclk &lt;= tmp_sclk;
+end my_clk_div;</pre>
+    
+    
+    <div class="explanation">max_count = 10 / 2 − 1 = 4.</div>
+    
+      <div class="self-grade">
+        <span>Самооценка:</span>
+        <button class="btn small ok" data-act="self-ok">Ответ верный</button>
+        <button class="btn small bad" data-act="self-bad">Ответ неверный</button>
+      </div>
+    
+  </div>
+</article><article class="q card qtype-single" id="q7" data-n="7" data-qtype="single"
+         data-correct='[0]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">7.</span> Функции преобразования numeric_std</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Чему равно <code>to_integer(unsigned&#39;(&#34;0000&#34;))</code>?</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q7" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">0</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q7" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">-1</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q7" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">1</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">0</div>
+    
+    
+    
+    
+  </div>
+</article><article class="q card qtype-single" id="q8" data-n="8" data-qtype="single"
+         data-correct='[0]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">8.</span> Функции преобразования numeric_std</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Чему равно значение <code>to_signed(-8, 4)</code>?</div>
+
+  
+
+  
+
+  
+    <div class="options opts-code">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q8" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text mono">&#34;1000&#34;</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q8" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text mono">&#34;1001&#34;</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q8" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text mono">&#34;0111&#34;</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q8" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text mono">&#34;0010&#34;</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text mono">&#34;1000&#34;</div>
+    
+    
+    <div class="explanation">Отрицательные числа представляются в дополнительном коде.</div>
+    
+  </div>
+</article><article class="q card qtype-single" id="q9" data-n="9" data-qtype="single"
+         data-correct='[2]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">9.</span> Функции преобразования numeric_std</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Чему равно <code>to_integer(signed&#39;(&#34;0011&#34;))</code>?</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q9" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">12</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q9" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">4</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q9" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">3</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q9" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">2</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">3</div>
+    
+    
+    
+    
+  </div>
+</article><article class="q card qtype-single" id="q10" data-n="10" data-qtype="single"
+         data-correct='[2]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">10.</span> Допустимые операции с типами (numeric_std)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Подключены std_logic_1164 и numeric_std. Какой из операторов НЕДОПУСТИМ?</div>
+
+  
+
+  <pre class="code vhdl">signal in1, in2, out1 : std_logic_vector(7 downto 0);
+signal unsig_in, unsig_out : unsigned(7 downto 0);
+signal i : integer range 0 to 255;</pre>
+
+  
+    <div class="options opts-code">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q10" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text mono">unsig_out &lt;= unsigned(in1) + 1;</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q10" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text mono">i &lt;= to_integer(unsig_in);</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q10" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text mono">i &lt;= unsig_in;</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q10" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text mono">out1 &lt;= std_logic_vector(unsigned(in1) + 1);</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text mono">i &lt;= unsig_in;</div>
+    
+    
+    <div class="explanation">нужно преобразование to_integer</div>
+    
+  </div>
+</article><article class="q card qtype-single" id="q11" data-n="11" data-qtype="single"
+         data-correct='[3]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">11.</span> Допустимые операции с типами (numeric_std)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Подключены std_logic_1164 и numeric_std. Какой из операторов ДОПУСТИМ?</div>
+
+  
+
+  <pre class="code vhdl">signal in1, in2, out1 : std_logic_vector(7 downto 0);
+signal unsig_in, unsig_out : unsigned(7 downto 0);
+signal i : integer range 0 to 255;</pre>
+
+  
+    <div class="options opts-code">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q11" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text mono">out1 &lt;= in1 + in2;</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q11" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text mono">out1 &lt;= in1 + 1;</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q11" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text mono">out1 &lt;= to_unsigned(i, 8);</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q11" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text mono">out1 &lt;= std_logic_vector(unsigned(in1) + 1);</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text mono">out1 &lt;= std_logic_vector(unsigned(in1) + 1);</div>
+    
+    
+    <div class="explanation">Типы согласованы с помощью явных преобразований.</div>
+    
+  </div>
+</article><article class="q card qtype-single" id="q12" data-n="12" data-qtype="single"
+         data-correct='[1]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">12.</span> Допустимые операции с типами (numeric_std)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Подключены std_logic_1164 и numeric_std. Какой из операторов НЕДОПУСТИМ?</div>
+
+  
+
+  <pre class="code vhdl">signal in1, in2, out1 : std_logic_vector(7 downto 0);
+signal unsig_in, unsig_out : unsigned(7 downto 0);
+signal i : integer range 0 to 255;</pre>
+
+  
+    <div class="options opts-code">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q12" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text mono">unsig_out &lt;= unsigned(in1) + 1;</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q12" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text mono">out1 &lt;= in1 + 1;</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q12" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text mono">out1 &lt;= std_logic_vector(unsigned(in1) + 1);</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q12" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text mono">unsig_out &lt;= unsigned(in1) + unsigned(in2);</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text mono">out1 &lt;= in1 + 1;</div>
+    
+    
+    <div class="explanation">сложение std_logic_vector с integer не определено в numeric_std</div>
+    
+  </div>
+</article><article class="q card qtype-multi" id="q13" data-n="13" data-qtype="multi"
+         data-correct='[2]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">13.</span> Выбор всех верных утверждений (глава 11)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Выберите ВСЕ верные утверждения.</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="checkbox" name="q13" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Объекты типа file синтезируются в ПЛИС.</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="checkbox" name="q13" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Типы apples и oranges с одинаковым диапазоном 0 to 15 можно присваивать друг другу.</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="checkbox" name="q13" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">В VHDL четыре типа объектов данных: signal, variable, constant, file.</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="checkbox" name="q13" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">Переменные можно объявлять в декларативной части архитектуры (не shared).</span>
+        </label>
+      
+        <label class="opt" data-i="4">
+          <input type="checkbox" name="q13" value="4">
+          <span class="opt-letter">Д</span>
+          <span class="opt-text ">std_logic_vector рекомендуется для представления чисел.</span>
+        </label>
+      
+    </div>
+    <div class="hint">Выберите все правильные ответы.</div>
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">В VHDL четыре типа объектов данных: signal, variable, constant, file.</div>
+    
+    
+    <div class="explanation">«В VHDL четыре типа объектов данных: signal, variable, constant, file.» – верно
+«Объекты типа file синтезируются в ПЛИС.» – неверно: Используются только для моделирования.
+«std_logic_vector рекомендуется для представления чисел.» – неверно: Для чисел – signed/unsigned.
+«Типы apples и oranges с одинаковым диапазоном 0 to 15 можно присваивать друг другу.» – неверно: Это разные типы.
+«Переменные можно объявлять в декларативной части архитектуры (не shared).» – неверно: Только в процессах, функциях, процедурах.</div>
+    
+  </div>
+</article><article class="q card qtype-multi" id="q14" data-n="14" data-qtype="multi"
+         data-correct='[0, 1, 3]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">14.</span> Выбор всех верных утверждений (глава 11)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Выберите ВСЕ верные утверждения.</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="checkbox" name="q14" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">При нескольких присваиваниях сигналу в процессе действует последнее.</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="checkbox" name="q14" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Нельзя прибавить 1 к std_logic_vector без преобразования типа (при numeric_std).</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="checkbox" name="q14" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">Объекты типа file синтезируются в ПЛИС.</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="checkbox" name="q14" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">natural – подтип integer с неотрицательными значениями.</span>
+        </label>
+      
+        <label class="opt" data-i="4">
+          <input type="checkbox" name="q14" value="4">
+          <span class="opt-letter">Д</span>
+          <span class="opt-text ">Начальные значения сигналов всегда реализуются синтезатором на кристалле.</span>
+        </label>
+      
+    </div>
+    <div class="hint">Выберите все правильные ответы.</div>
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Нельзя прибавить 1 к std_logic_vector без преобразования типа (при numeric_std).; natural – подтип integer с неотрицательными значениями.; При нескольких присваиваниях сигналу в процессе действует последнее.</div>
+    
+    
+    <div class="explanation">«Нельзя прибавить 1 к std_logic_vector без преобразования типа (при numeric_std).» – верно
+«natural – подтип integer с неотрицательными значениями.» – верно
+«При нескольких присваиваниях сигналу в процессе действует последнее.» – верно
+«Начальные значения сигналов всегда реализуются синтезатором на кристалле.» – неверно: Учитываются средствами моделирования.
+«Объекты типа file синтезируются в ПЛИС.» – неверно: Используются только для моделирования.</div>
+    
+  </div>
+</article><article class="q card qtype-multi" id="q15" data-n="15" data-qtype="multi"
+         data-correct='[3]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">15.</span> Выбор всех верных утверждений (глава 11)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Выберите ВСЕ верные утверждения.</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="checkbox" name="q15" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Начальные значения сигналов всегда реализуются синтезатором на кристалле.</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="checkbox" name="q15" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">std_logic_vector рекомендуется для представления чисел.</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="checkbox" name="q15" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">Переменные можно объявлять в декларативной части архитектуры (не shared).</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="checkbox" name="q15" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">Значения std_logic чувствительны к регистру: &#39;z&#39; вместо &#39;Z&#39; вызовет ошибку.</span>
+        </label>
+      
+        <label class="opt" data-i="4">
+          <input type="checkbox" name="q15" value="4">
+          <span class="opt-letter">Д</span>
+          <span class="opt-text ">Объекты типа file синтезируются в ПЛИС.</span>
+        </label>
+      
+    </div>
+    <div class="hint">Выберите все правильные ответы.</div>
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Значения std_logic чувствительны к регистру: &#39;z&#39; вместо &#39;Z&#39; вызовет ошибку.</div>
+    
+    
+    <div class="explanation">«Значения std_logic чувствительны к регистру: &#39;z&#39; вместо &#39;Z&#39; вызовет ошибку.» – верно
+«Объекты типа file синтезируются в ПЛИС.» – неверно: Используются только для моделирования.
+«Переменные можно объявлять в декларативной части архитектуры (не shared).» – неверно: Только в процессах, функциях, процедурах.
+«Начальные значения сигналов всегда реализуются синтезатором на кристалле.» – неверно: Учитываются средствами моделирования.
+«std_logic_vector рекомендуется для представления чисел.» – неверно: Для чисел – signed/unsigned.</div>
+    
+  </div>
+</article><article class="q card qtype-single" id="q16" data-n="16" data-qtype="single"
+         data-correct='[2]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">16.</span> Выбор неверного утверждения (глава 11)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Выберите НЕВЕРНОЕ утверждение.</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q16" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Значения std_logic чувствительны к регистру: &#39;z&#39; вместо &#39;Z&#39; вызовет ошибку.</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q16" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">В VHDL четыре типа объектов данных: signal, variable, constant, file.</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q16" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">Начальные значения сигналов всегда реализуются синтезатором на кристалле.</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q16" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">natural – подтип integer с неотрицательными значениями.</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Начальные значения сигналов всегда реализуются синтезатором на кристалле.</div>
+    
+    
+    <div class="explanation">Учитываются средствами моделирования.</div>
+    
+  </div>
+</article><article class="q card qtype-single" id="q17" data-n="17" data-qtype="single"
+         data-correct='[0]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">17.</span> Выбор неверного утверждения (глава 11)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Выберите НЕВЕРНОЕ утверждение.</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q17" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Типы apples и oranges с одинаковым диапазоном 0 to 15 можно присваивать друг другу.</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q17" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Значения std_logic чувствительны к регистру: &#39;z&#39; вместо &#39;Z&#39; вызовет ошибку.</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q17" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">natural – подтип integer с неотрицательными значениями.</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q17" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">В VHDL четыре типа объектов данных: signal, variable, constant, file.</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Типы apples и oranges с одинаковым диапазоном 0 to 15 можно присваивать друг другу.</div>
+    
+    
+    <div class="explanation">Это разные типы.</div>
+    
+  </div>
+</article><article class="q card qtype-single" id="q18" data-n="18" data-qtype="single"
+         data-correct='[1]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">18.</span> Выбор неверного утверждения (глава 11)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Выберите НЕВЕРНОЕ утверждение.</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q18" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">В VHDL четыре типа объектов данных: signal, variable, constant, file.</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q18" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Переменные можно объявлять в декларативной части архитектуры (не shared).</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q18" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">natural – подтип integer с неотрицательными значениями.</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q18" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">Значения std_logic чувствительны к регистру: &#39;z&#39; вместо &#39;Z&#39; вызовет ошибку.</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Переменные можно объявлять в декларативной части архитектуры (не shared).</div>
+    
+    
+    <div class="explanation">Только в процессах, функциях, процедурах.</div>
+    
+  </div>
+</article><article class="q card qtype-single" id="q19" data-n="19" data-qtype="single"
+         data-correct='[2]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">19.</span> Выбор верного утверждения (глава 11)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Выберите ВЕРНОЕ утверждение.</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q19" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Объекты типа file синтезируются в ПЛИС.</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q19" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Типы apples и oranges с одинаковым диапазоном 0 to 15 можно присваивать друг другу.</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q19" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">При нескольких присваиваниях сигналу в процессе действует последнее.</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q19" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">Переменные можно объявлять в декларативной части архитектуры (не shared).</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">При нескольких присваиваниях сигналу в процессе действует последнее.</div>
+    
+    
+    
+    
+  </div>
+</article><article class="q card qtype-single" id="q20" data-n="20" data-qtype="single"
+         data-correct='[2]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">20.</span> Выбор верного утверждения (глава 11)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Выберите ВЕРНОЕ утверждение.</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q20" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Переменные можно объявлять в декларативной части архитектуры (не shared).</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q20" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Объекты типа file синтезируются в ПЛИС.</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q20" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">Значения std_logic чувствительны к регистру: &#39;z&#39; вместо &#39;Z&#39; вызовет ошибку.</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q20" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">Типы apples и oranges с одинаковым диапазоном 0 to 15 можно присваивать друг другу.</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Значения std_logic чувствительны к регистру: &#39;z&#39; вместо &#39;Z&#39; вызовет ошибку.</div>
+    
+    
+    
+    
+  </div>
+</article><article class="q card qtype-single" id="q21" data-n="21" data-qtype="single"
+         data-correct='[0]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">21.</span> Выбор верного утверждения (глава 11)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Выберите ВЕРНОЕ утверждение.</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q21" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">natural – подтип integer с неотрицательными значениями.</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q21" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Типы apples и oranges с одинаковым диапазоном 0 to 15 можно присваивать друг другу.</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q21" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">Переменные можно объявлять в декларативной части архитектуры (не shared).</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q21" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">Объекты типа file синтезируются в ПЛИС.</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">natural – подтип integer с неотрицательными значениями.</div>
+    
+    
+    
+    
+  </div>
+</article><article class="q card qtype-single" id="q22" data-n="22" data-qtype="single"
+         data-correct='[3]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">22.</span> Диапазон signed/unsigned</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Каково максимальное значение, представимое типом unsigned(1 downto 0)?</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q22" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">2</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q22" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">4</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q22" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">-4</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q22" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">3</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">3</div>
+    
+    
+    <div class="explanation">signed: от −2^(N−1) до 2^(N−1)−1; unsigned: от 0 до 2^N−1.</div>
+    
+  </div>
+</article><article class="q card qtype-single" id="q23" data-n="23" data-qtype="single"
+         data-correct='[2]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">23.</span> Диапазон signed/unsigned</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Каково минимальное значение, представимое типом signed(3 downto 0)?</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q23" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">-7</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q23" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">8</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q23" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">-8</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q23" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">7</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">-8</div>
+    
+    
+    <div class="explanation">signed: от −2^(N−1) до 2^(N−1)−1; unsigned: от 0 до 2^N−1.</div>
+    
+  </div>
+</article><article class="q card qtype-single" id="q24" data-n="24" data-qtype="single"
+         data-correct='[0]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">24.</span> Диапазон signed/unsigned</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Каково минимальное значение, представимое типом unsigned(4 downto 0)?</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q24" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">0</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q24" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">-15</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q24" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">-16</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q24" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">15</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">0</div>
+    
+    
+    <div class="explanation">signed: от −2^(N−1) до 2^(N−1)−1; unsigned: от 0 до 2^N−1.</div>
+    
+  </div>
+</article><article class="q card qtype-single" id="q25" data-n="25" data-qtype="single"
+         data-correct='[1]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">25.</span> Пользовательский тип-массив (ROM)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Сколько бит информации может хранить объект типа memory?</div>
+
+  
+
+  <pre class="code vhdl">type memory is array (0 to 19) of std_logic_vector(15 downto 0);</pre>
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q25" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">36</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q25" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">320</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q25" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">300</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q25" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">304</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">320</div>
+    
+    
+    
+    
+  </div>
+</article><article class="q card qtype-single" id="q26" data-n="26" data-qtype="single"
+         data-correct='[3]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">26.</span> Пользовательский тип-массив (ROM)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Чему равно my_rom(35)?</div>
+
+  
+
+  <pre class="code vhdl">type memory is array (0 to 63) of std_logic_vector(7 downto 0);
+constant my_rom : memory := (
+    12 =&gt; &#34;01000110&#34;,
+    25 =&gt; &#34;11100010&#34;,
+    35 =&gt; &#34;11011110&#34;,
+    50 =&gt; &#34;11001111&#34;,
+    54 =&gt; &#34;01000010&#34;,
+    others =&gt; &#34;00000000&#34;);</pre>
+
+  
+    <div class="options opts-code">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q26" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text mono">&#34;01000110&#34;</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q26" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text mono">&#34;11100010&#34;</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q26" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text mono">&#34;11001111&#34;</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q26" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text mono">&#34;11011110&#34;</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text mono">&#34;11011110&#34;</div>
+    
+    
+    
+    
+  </div>
+</article><article class="q card qtype-single" id="q27" data-n="27" data-qtype="single"
+         data-correct='[1]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">27.</span> Пользовательский тип-массив (ROM)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Сколько бит информации может хранить объект типа memory?</div>
+
+  
+
+  <pre class="code vhdl">type memory is array (0 to 63) of std_logic_vector(7 downto 0);
+constant my_rom : memory := (
+    9 =&gt; &#34;11000111&#34;,
+    21 =&gt; &#34;11011100&#34;,
+    24 =&gt; &#34;10101111&#34;,
+    29 =&gt; &#34;11101011&#34;,
+    56 =&gt; &#34;00010101&#34;,
+    others =&gt; &#34;00000000&#34;);</pre>
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q27" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">504</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q27" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">512</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q27" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">72</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q27" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">448</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">512</div>
+    
+    
+    
+    
+  </div>
+</article><article class="q card qtype-single" id="q28" data-n="28" data-qtype="single"
+         data-correct='[3]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">28.</span> Сигналы и переменные в процессе</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">До фронта a = 9, b = 2, c = 3; процесс выполняется по переднему фронту CLK впервые (v = 0). Каковы значения сигналов после завершения процесса?</div>
+
+  
+
+  <pre class="code vhdl">signal a, b, c : integer;
+...
+proc: process (CLK)
+    variable v : integer := 0;
+begin
+    if (rising_edge(CLK)) then
+        v := a + 1;
+        v := v * 2;
+        c &lt;= v + a;
+        v := a + 5;
+        v := a + 3;
+    end if;
+end process proc;</pre>
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q28" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">a = 8, b = 2, c = 29</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q28" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">a = 11, b = 2, c = 29</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q28" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">a = 9, b = 1, c = 29</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q28" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">a = 9, b = 2, c = 29</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">a = 9, b = 2, c = 29</div>
+    
+    
+    <div class="explanation">Переменная v изменяется немедленно; сигналы внутри процесса читаются со старыми значениями, а новые значения (последнее присваивание) появляются после завершения процесса.</div>
+    
+  </div>
+</article><article class="q card qtype-single" id="q29" data-n="29" data-qtype="single"
+         data-correct='[0]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">29.</span> Сигналы и переменные в процессе</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">До фронта a = 5, b = 7, c = 1; процесс выполняется по переднему фронту CLK впервые (v = 0). Каковы значения сигналов после завершения процесса?</div>
+
+  
+
+  <pre class="code vhdl">signal a, b, c : integer;
+...
+proc: process (CLK)
+    variable v : integer := 0;
+begin
+    if (rising_edge(CLK)) then
+        b &lt;= a + 5;
+        v := a + 4;
+        c &lt;= v + a;
+    end if;
+end process proc;</pre>
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q29" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">a = 5, b = 10, c = 14</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q29" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">a = 5, b = 10, c = 15</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q29" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">a = 3, b = 10, c = 14</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q29" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">a = 5, b = 10, c = 12</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">a = 5, b = 10, c = 14</div>
+    
+    
+    <div class="explanation">Переменная v изменяется немедленно; сигналы внутри процесса читаются со старыми значениями, а новые значения (последнее присваивание) появляются после завершения процесса.</div>
+    
+  </div>
+</article><article class="q card qtype-single" id="q30" data-n="30" data-qtype="single"
+         data-correct='[0]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">30.</span> Сигналы и переменные в процессе</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">До фронта a = 8, b = 6, c = 5; процесс выполняется по переднему фронту CLK впервые (v = 0). Каковы значения сигналов после завершения процесса?</div>
+
+  
+
+  <pre class="code vhdl">signal a, b, c : integer;
+...
+proc: process (CLK)
+    variable v : integer := 0;
+begin
+    if (rising_edge(CLK)) then
+        c &lt;= a;
+        c &lt;= a;
+        c &lt;= b;
+        v := v * 2;
+        b &lt;= v;
+    end if;
+end process proc;</pre>
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q30" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">a = 8, b = 0, c = 6</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q30" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">a = 8, b = -2, c = 6</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q30" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">a = 8, b = 0, c = 5</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q30" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">a = 7, b = 0, c = 6</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">a = 8, b = 0, c = 6</div>
+    
+    
+    <div class="explanation">Переменная v изменяется немедленно; сигналы внутри процесса читаются со старыми значениями, а новые значения (последнее присваивание) появляются после завершения процесса.</div>
+    
+  </div>
+</article><article class="q card qtype-single" id="q31" data-n="31" data-qtype="single"
+         data-correct='[3]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">31.</span> Диапазоны integer, natural, positive</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Каково максимальное значение типа integer?</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q31" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">0</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q31" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">-1</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q31" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">4294967295</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q31" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">2147483647</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">2147483647</div>
+    
+    
+    
+    
+  </div>
+</article><article class="q card qtype-single" id="q32" data-n="32" data-qtype="single"
+         data-correct='[2]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">32.</span> Диапазоны integer, natural, positive</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Каково минимальное значение типа natural?</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q32" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">1</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q32" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">65535</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q32" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">0</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q32" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">4294967295</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">0</div>
+    
+    
+    
+    
+  </div>
+</article><article class="q card qtype-single" id="q33" data-n="33" data-qtype="single"
+         data-correct='[1]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">33.</span> Диапазоны integer, natural, positive</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Каково минимальное значение типа positive?</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q33" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">2147483647</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q33" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">1</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q33" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">65535</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q33" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">0</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">1</div>
+    
+    
+    
+    
+  </div>
+</article><article class="q card qtype-truefalse" id="q34" data-n="34" data-qtype="truefalse"
+         data-correct='[0]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">34.</span> Верно/неверно (глава 11)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Верно ли утверждение?
+«В VHDL четыре типа объектов данных: signal, variable, constant, file.»</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q34" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Верно</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q34" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Неверно</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Верно</div>
+    
+    
+    <div class="explanation">Утверждение верно.</div>
+    
+  </div>
+</article><article class="q card qtype-truefalse" id="q35" data-n="35" data-qtype="truefalse"
+         data-correct='[1]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">35.</span> Верно/неверно (глава 11)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Верно ли утверждение?
+«Типы apples и oranges с одинаковым диапазоном 0 to 15 можно присваивать друг другу.»</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q35" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Верно</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q35" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Неверно</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Неверно</div>
+    
+    
+    <div class="explanation">Это разные типы.</div>
+    
+  </div>
+</article><article class="q card qtype-truefalse" id="q36" data-n="36" data-qtype="truefalse"
+         data-correct='[1]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">36.</span> Верно/неверно (глава 11)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Верно ли утверждение?
+«Начальные значения сигналов всегда реализуются синтезатором на кристалле.»</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q36" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Верно</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q36" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Неверно</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Неверно</div>
+    
+    
+    <div class="explanation">Учитываются средствами моделирования.</div>
+    
+  </div>
+</article><article class="q card qtype-truefalse" id="q37" data-n="37" data-qtype="truefalse"
+         data-correct='[0]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">37.</span> Пользовательские целочисленные типы</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Допустим ли последний оператор?</div>
+
+  
+
+  <pre class="code vhdl">type years is range 0 to 255;
+type scores is range 0 to 255;
+signal x1 : years := 0;
+signal x2 : years := 0;
+signal y1 : scores := 0;
+...
+x1 &lt;= 127;</pre>
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q37" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Верно</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q37" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Неверно</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Верно</div>
+    
+    
+    <div class="explanation">Значение в пределах диапазона типа.</div>
+    
+  </div>
+</article><article class="q card qtype-truefalse" id="q38" data-n="38" data-qtype="truefalse"
+         data-correct='[1]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">38.</span> Пользовательские целочисленные типы</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Допустим ли последний оператор?</div>
+
+  
+
+  <pre class="code vhdl">type apples is range 1 to 12;
+type oranges is range 1 to 12;
+signal x1 : apples := 1;
+signal x2 : apples := 1;
+signal y1 : oranges := 1;
+...
+x1 &lt;= -6;</pre>
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q38" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Верно</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q38" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Неверно</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Неверно</div>
+    
+    
+    <div class="explanation">Значение выходит за пределы диапазона – синтезатор выполняет проверку диапазона.</div>
+    
+  </div>
+</article><article class="q card qtype-truefalse" id="q39" data-n="39" data-qtype="truefalse"
+         data-correct='[1]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">39.</span> Пользовательские целочисленные типы</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Допустим ли последний оператор?</div>
+
+  
+
+  <pre class="code vhdl">type years is range 0 to 100;
+type levels is range 0 to 100;
+signal x1 : years := 0;
+signal x2 : years := 0;
+signal y1 : levels := 0;
+...
+x1 &lt;= 108;</pre>
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q39" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Верно</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q39" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Неверно</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Неверно</div>
+    
+    
+    <div class="explanation">Значение выходит за пределы диапазона – синтезатор выполняет проверку диапазона.</div>
+    
+  </div>
+</article>
+    </div>
+    <nav class="pager">
+      <a class="btn" href="chapter10.html">← Глава 10</a>
+      <a class="btn" href="chapter12.html">Глава 12 →</a>
+    </nav>
+  </div>
+</div>
+
+</main>
+<footer class="footer">Задания для самопроверки к книге «VHDL без ограничений»</footer>
+<script src="app.js"></script>
+<script>initTest();</script>
+</body>
+</html>

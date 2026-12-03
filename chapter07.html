@@ -1,0 +1,1916 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Глава 7. Последовательностные схемы – Задания к книге «VHDL без ограничений»</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">VHDL · задания к книге</a>
+</header>
+<main class="container">
+  
+<a class="btn small" href="index.html">← Все главы</a>
+<h1>Глава 7. Последовательностные схемы</h1>
+<div class="test-layout">
+  <aside class="test-side">
+    <div class="sticky">
+      <div class="score" id="score">Отвечено: 0 / 27</div>
+      <div class="qnav" id="qnav">
+        <a href="#q1" data-n="1">1</a><a href="#q2" data-n="2">2</a><a href="#q3" data-n="3">3</a><a href="#q4" data-n="4">4</a><a href="#q5" data-n="5">5</a><a href="#q6" data-n="6">6</a><a href="#q7" data-n="7">7</a><a href="#q8" data-n="8">8</a><a href="#q9" data-n="9">9</a><a href="#q10" data-n="10">10</a><a href="#q11" data-n="11">11</a><a href="#q12" data-n="12">12</a><a href="#q13" data-n="13">13</a><a href="#q14" data-n="14">14</a><a href="#q15" data-n="15">15</a><a href="#q16" data-n="16">16</a><a href="#q17" data-n="17">17</a><a href="#q18" data-n="18">18</a><a href="#q19" data-n="19">19</a><a href="#q20" data-n="20">20</a><a href="#q21" data-n="21">21</a><a href="#q22" data-n="22">22</a><a href="#q23" data-n="23">23</a><a href="#q24" data-n="24">24</a><a href="#q25" data-n="25">25</a><a href="#q26" data-n="26">26</a><a href="#q27" data-n="27">27</a>
+      </div>
+      <div class="btn-col">
+        <button class="btn" id="check-all">Проверить все</button>
+        <button class="btn" id="reset-all">Сбросить ответы</button>
+      </div>
+    </div>
+  </aside>
+  <div>
+    <div class="questions">
+      <article class="q card qtype-single" id="q1" data-n="1" data-qtype="single"
+         data-correct='[3]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">1.</span> Определите тип триггера по коду</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Какое описание соответствует приведенному коду?</div>
+
+  
+
+  <pre class="code vhdl">library IEEE;
+use IEEE.std_logic_1164.all;
+
+entity t_ff is
+    port ( T, S, CLK : in  std_logic;
+           Q         : out std_logic);
+end t_ff;
+
+architecture behav of t_ff is
+    signal q_tmp : std_logic;
+begin
+    ff_proc: process(CLK)
+    begin
+        if (CLK&#39;event and CLK = &#39;1&#39;) then
+            if (S = &#39;0&#39;) then
+                q_tmp &lt;= &#39;1&#39;;
+            else
+                q_tmp &lt;= T xor q_tmp;
+            end if;
+        end if;
+    end process ff_proc;
+    Q &lt;= q_tmp;
+end behav;</pre>
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q1" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">T-триггер, срабатывающий по переднему фронту CLK; асинхронный вход установки S с активным низким уровнем</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q1" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">T-триггер, срабатывающий по заднему фронту CLK; синхронный вход установки S с активным низким уровнем</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q1" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">T-триггер, срабатывающий по переднему фронту CLK; синхронный вход установки S с активным высоким уровнем</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q1" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">T-триггер, срабатывающий по переднему фронту CLK; синхронный вход установки S с активным низким уровнем</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">T-триггер, срабатывающий по переднему фронту CLK; синхронный вход установки S с активным низким уровнем</div>
+    
+    
+    <div class="explanation">Асинхронный вход проверяется до фронта и входит в список чувствительности; синхронный – внутри ветви фронта.</div>
+    
+  </div>
+</article><article class="q card qtype-single" id="q2" data-n="2" data-qtype="single"
+         data-correct='[0]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">2.</span> Определите тип триггера по коду</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Какое описание соответствует приведенному коду?</div>
+
+  
+
+  <pre class="code vhdl">library IEEE;
+use IEEE.std_logic_1164.all;
+
+entity d_ff is
+    port ( D, R, CLK : in  std_logic;
+           Q         : out std_logic);
+end d_ff;
+
+architecture behav of d_ff is
+begin
+    ff_proc: process(CLK, R)
+    begin
+        if (R = &#39;1&#39;) then
+            Q &lt;= &#39;0&#39;;
+        elsif (falling_edge(CLK)) then
+            Q &lt;= D;
+        end if;
+    end process ff_proc;
+end behav;</pre>
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q2" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">D-триггер, срабатывающий по заднему фронту CLK; асинхронный вход сброса R с активным высоким уровнем</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q2" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">D-триггер, срабатывающий по переднему фронту CLK; асинхронный вход сброса R с активным высоким уровнем</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q2" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">D-триггер, срабатывающий по заднему фронту CLK; синхронный вход сброса R с активным высоким уровнем</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q2" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">D-триггер, срабатывающий по заднему фронту CLK; асинхронный вход установки R с активным высоким уровнем</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">D-триггер, срабатывающий по заднему фронту CLK; асинхронный вход сброса R с активным высоким уровнем</div>
+    
+    
+    <div class="explanation">Асинхронный вход проверяется до фронта и входит в список чувствительности; синхронный – внутри ветви фронта.</div>
+    
+  </div>
+</article><article class="q card qtype-single" id="q3" data-n="3" data-qtype="single"
+         data-correct='[0]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">3.</span> Определите тип триггера по коду</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Какое описание соответствует приведенному коду?</div>
+
+  
+
+  <pre class="code vhdl">library IEEE;
+use IEEE.std_logic_1164.all;
+
+entity d_ff is
+    port ( D, S, CLK : in  std_logic;
+           Q         : out std_logic);
+end d_ff;
+
+architecture behav of d_ff is
+begin
+    ff_proc: process(CLK)
+    begin
+        if (rising_edge(CLK)) then
+            if (S = &#39;1&#39;) then
+                Q &lt;= &#39;1&#39;;
+            else
+                Q &lt;= D;
+            end if;
+        end if;
+    end process ff_proc;
+end behav;</pre>
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q3" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">D-триггер, срабатывающий по переднему фронту CLK; синхронный вход установки S с активным высоким уровнем</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q3" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">D-триггер, срабатывающий по переднему фронту CLK; синхронный вход сброса S с активным высоким уровнем</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q3" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">D-триггер, срабатывающий по переднему фронту CLK; синхронный вход установки S с активным низким уровнем</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q3" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">D-триггер, срабатывающий по переднему фронту CLK; асинхронный вход установки S с активным высоким уровнем</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">D-триггер, срабатывающий по переднему фронту CLK; синхронный вход установки S с активным высоким уровнем</div>
+    
+    
+    <div class="explanation">Асинхронный вход проверяется до фронта и входит в список чувствительности; синхронный – внутри ветви фронта.</div>
+    
+  </div>
+</article><article class="q card qtype-single" id="q4" data-n="4" data-qtype="single"
+         data-correct='[2]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">4.</span> Временная диаграмма триггера со сбросом</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Исходно Q = &#39;1&#39;. Для триггера, описанного кодом, определите значение Q после каждого шага (значения R и D действуют в течение шага, фронт – в конце шага).
+Шаг | R | D | CLK
+ 1  | 0 | 1 | – (фронта нет)
+ 2  | 0 | 1 | – (фронта нет)
+ 3  | 0 | 1 | – (фронта нет)
+ 4  | 0 | 0 | – (фронта нет)
+ 5  | 1 | 1 | – (фронта нет)
+ 6  | 0 | 1 | – (фронта нет)</div>
+
+  
+
+  <pre class="code vhdl">library IEEE;
+use IEEE.std_logic_1164.all;
+
+entity ff_r is
+    port ( D, R, CLK : in  std_logic;
+           Q         : out std_logic);
+end ff_r;
+
+architecture behav of ff_r is
+begin
+    ff_proc: process(CLK)
+    begin
+        if (rising_edge(CLK)) then
+            if (R = &#39;1&#39;) then
+                Q &lt;= &#39;0&#39;;
+            else
+                Q &lt;= D;
+            end if;
+        end if;
+    end process ff_proc;
+end behav;</pre>
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q4" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">1 1 1 1 1 0</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q4" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">1 1 1 1 0 0</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q4" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">1 1 1 1 1 1</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q4" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">0 1 1 1 1 1</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">1 1 1 1 1 1</div>
+    
+    
+    <div class="explanation">Асинхронный сброс действует сразу, синхронный – только по фронту CLK.</div>
+    
+  </div>
+</article><article class="q card qtype-single" id="q5" data-n="5" data-qtype="single"
+         data-correct='[3]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">5.</span> Временная диаграмма триггера со сбросом</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Исходно Q = &#39;0&#39;. Для триггера, описанного кодом, определите значение Q после каждого шага (значения R и T действуют в течение шага, фронт – в конце шага).
+Шаг | R | T | CLK
+ 1  | 1 | 0 | – (фронта нет)
+ 2  | 1 | 0 | – (фронта нет)
+ 3  | 0 | 0 | ↑ (передний фронт)
+ 4  | 0 | 1 | – (фронта нет)
+ 5  | 1 | 0 | ↑ (передний фронт)
+ 6  | 0 | 0 | ↑ (передний фронт)</div>
+
+  
+
+  <pre class="code vhdl">library IEEE;
+use IEEE.std_logic_1164.all;
+
+entity ff_r is
+    port ( T, R, CLK : in  std_logic;
+           Q         : out std_logic);
+end ff_r;
+
+architecture behav of ff_r is
+    signal q_tmp : std_logic;
+begin
+    ff_proc: process(CLK, R)
+    begin
+        if (R = &#39;0&#39;) then
+            q_tmp &lt;= &#39;0&#39;;
+        elsif (rising_edge(CLK)) then
+            q_tmp &lt;= T xor q_tmp;
+        end if;
+    end process ff_proc;
+    Q &lt;= q_tmp;
+end behav;</pre>
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q5" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">0 0 0 1 0 0</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q5" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">0 1 0 0 0 0</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q5" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">1 0 0 0 0 0</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q5" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">0 0 0 0 0 0</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">0 0 0 0 0 0</div>
+    
+    
+    <div class="explanation">Асинхронный сброс действует сразу, синхронный – только по фронту CLK.</div>
+    
+  </div>
+</article><article class="q card qtype-single" id="q6" data-n="6" data-qtype="single"
+         data-correct='[1]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">6.</span> Временная диаграмма триггера со сбросом</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Исходно Q = &#39;0&#39;. Для триггера, описанного кодом, определите значение Q после каждого шага (значения R и D действуют в течение шага, фронт – в конце шага).
+Шаг | R | D | CLK
+ 1  | 1 | 0 | ↑ (передний фронт)
+ 2  | 1 | 1 | – (фронта нет)
+ 3  | 0 | 1 | ↑ (передний фронт)
+ 4  | 1 | 0 | ↑ (передний фронт)
+ 5  | 1 | 1 | ↑ (передний фронт)
+ 6  | 0 | 0 | – (фронта нет)</div>
+
+  
+
+  <pre class="code vhdl">library IEEE;
+use IEEE.std_logic_1164.all;
+
+entity ff_r is
+    port ( D, R, CLK : in  std_logic;
+           Q         : out std_logic);
+end ff_r;
+
+architecture behav of ff_r is
+begin
+    ff_proc: process(CLK, R)
+    begin
+        if (R = &#39;0&#39;) then
+            Q &lt;= &#39;0&#39;;
+        elsif (rising_edge(CLK)) then
+            Q &lt;= D;
+        end if;
+    end process ff_proc;
+end behav;</pre>
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q6" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">0 0 0 0 1 1</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q6" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">0 0 0 0 1 0</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q6" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">0 0 1 0 0 0</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q6" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">0 0 1 0 1 1</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">0 0 0 0 1 0</div>
+    
+    
+    <div class="explanation">Асинхронный сброс действует сразу, синхронный – только по фронту CLK.</div>
+    
+  </div>
+</article><article class="q card qtype-truefalse" id="q7" data-n="7" data-qtype="truefalse"
+         data-correct='[1]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">7.</span> Будет ли синтезирована защелка</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Будет ли синтезатор создавать защелку (элемент памяти) для приведенного кода?</div>
+
+  
+
+  <pre class="code vhdl">comb: process (d0, d1, en)
+    begin
+        case en is
+            when &#39;1&#39; =&gt; q &lt;= d0;
+            when &#39;0&#39; =&gt; q &lt;= d1;
+            when others =&gt; q &lt;= &#39;0&#39;;
+        end case;
+    end process comb;</pre>
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q7" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Верно</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q7" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Неверно</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Неверно</div>
+    
+    
+    <div class="explanation">Во всех ветвях case (включая others) выход задан – защелки нет.</div>
+    
+  </div>
+</article><article class="q card qtype-truefalse" id="q8" data-n="8" data-qtype="truefalse"
+         data-correct='[0]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">8.</span> Будет ли синтезирована защелка</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Будет ли синтезатор создавать защелку (элемент памяти) для приведенного кода?</div>
+
+  
+
+  <pre class="code vhdl">Y &lt;= A when (SEL = &#39;1&#39;);</pre>
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q8" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Верно</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q8" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Неверно</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Верно</div>
+    
+    
+    <div class="explanation">Условное присваивание без завершающего else оставляет выход неизменным – защелка.</div>
+    
+  </div>
+</article><article class="q card qtype-truefalse" id="q9" data-n="9" data-qtype="truefalse"
+         data-correct='[0]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">9.</span> Будет ли синтезирована защелка</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Будет ли синтезатор создавать защелку (элемент памяти) для приведенного кода?</div>
+
+  
+
+  <pre class="code vhdl">comb: process (d0, d1, en)
+    begin
+        if (en = &#39;1&#39;) then
+            q &lt;= d0;
+        elsif (d1 = &#39;1&#39;) then
+            q &lt;= &#39;0&#39;;
+        end if;
+    end process comb;</pre>
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q9" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Верно</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q9" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Неверно</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Верно</div>
+    
+    
+    <div class="explanation">Нет ветви else – при ложных условиях выход сохраняется (защелка).</div>
+    
+  </div>
+</article><article class="q card qtype-multi" id="q10" data-n="10" data-qtype="multi"
+         data-correct='[4]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">10.</span> Выбор всех верных утверждений (глава 7)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Выберите ВСЕ верные утверждения.</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="checkbox" name="q10" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Режим buffer рекомендуется для чтения выходных портов.</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="checkbox" name="q10" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Элементы памяти можно создать только в поведенческой модели.</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="checkbox" name="q10" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">Асинхронный вход проверяется после проверки фронта тактового сигнала.</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="checkbox" name="q10" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">Защелка создается, когда выход задан для всех комбинаций входов.</span>
+        </label>
+      
+        <label class="opt" data-i="4">
+          <input type="checkbox" name="q10" value="4">
+          <span class="opt-letter">Д</span>
+          <span class="opt-text ">rising_edge(CLK) эквивалентно CLK&#39;event and CLK = &#39;1&#39;.</span>
+        </label>
+      
+    </div>
+    <div class="hint">Выберите все правильные ответы.</div>
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">rising_edge(CLK) эквивалентно CLK&#39;event and CLK = &#39;1&#39;.</div>
+    
+    
+    <div class="explanation">«rising_edge(CLK) эквивалентно CLK&#39;event and CLK = &#39;1&#39;.» – верно
+«Защелка создается, когда выход задан для всех комбинаций входов.» – неверно: Наоборот – когда не для всех.
+«Элементы памяти можно создать только в поведенческой модели.» – неверно: И в потоковой тоже.
+«Асинхронный вход проверяется после проверки фронта тактового сигнала.» – неверно: Он проверяется первым.
+«Режим buffer рекомендуется для чтения выходных портов.» – неверно: Рекомендуется промежуточный сигнал.</div>
+    
+  </div>
+</article><article class="q card qtype-multi" id="q11" data-n="11" data-qtype="multi"
+         data-correct='[0, 3, 4]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">11.</span> Выбор всех верных утверждений (глава 7)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Выберите ВСЕ верные утверждения.</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="checkbox" name="q11" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">D-триггер – предпочтительный элемент памяти в VHDL.</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="checkbox" name="q11" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Элементы памяти можно создать только в поведенческой модели.</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="checkbox" name="q11" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">Защелка создается, когда выход задан для всех комбинаций входов.</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="checkbox" name="q11" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">Асинхронный сброс включают в список чувствительности процесса.</span>
+        </label>
+      
+        <label class="opt" data-i="4">
+          <input type="checkbox" name="q11" value="4">
+          <span class="opt-letter">Д</span>
+          <span class="opt-text ">Отсутствие ветви else в if может привести к созданию элемента памяти.</span>
+        </label>
+      
+    </div>
+    <div class="hint">Выберите все правильные ответы.</div>
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Асинхронный сброс включают в список чувствительности процесса.; Отсутствие ветви else в if может привести к созданию элемента памяти.; D-триггер – предпочтительный элемент памяти в VHDL.</div>
+    
+    
+    <div class="explanation">«Асинхронный сброс включают в список чувствительности процесса.» – верно
+«Отсутствие ветви else в if может привести к созданию элемента памяти.» – верно
+«D-триггер – предпочтительный элемент памяти в VHDL.» – верно
+«Защелка создается, когда выход задан для всех комбинаций входов.» – неверно: Наоборот – когда не для всех.
+«Элементы памяти можно создать только в поведенческой модели.» – неверно: И в потоковой тоже.</div>
+    
+  </div>
+</article><article class="q card qtype-multi" id="q12" data-n="12" data-qtype="multi"
+         data-correct='[2, 4]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">12.</span> Выбор всех верных утверждений (глава 7)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Выберите ВСЕ верные утверждения.</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="checkbox" name="q12" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Режим buffer рекомендуется для чтения выходных портов.</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="checkbox" name="q12" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Асинхронный вход проверяется после проверки фронта тактового сигнала.</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="checkbox" name="q12" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">Асинхронный сброс включают в список чувствительности процесса.</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="checkbox" name="q12" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">Функция falling_edge(CLK) используется для триггера, срабатывающего по переднему фронту.</span>
+        </label>
+      
+        <label class="opt" data-i="4">
+          <input type="checkbox" name="q12" value="4">
+          <span class="opt-letter">Д</span>
+          <span class="opt-text ">Синхронный сброс проверяется внутри ветви rising_edge(CLK).</span>
+        </label>
+      
+    </div>
+    <div class="hint">Выберите все правильные ответы.</div>
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Асинхронный сброс включают в список чувствительности процесса.; Синхронный сброс проверяется внутри ветви rising_edge(CLK).</div>
+    
+    
+    <div class="explanation">«Асинхронный сброс включают в список чувствительности процесса.» – верно
+«Синхронный сброс проверяется внутри ветви rising_edge(CLK).» – верно
+«Режим buffer рекомендуется для чтения выходных портов.» – неверно: Рекомендуется промежуточный сигнал.
+«Функция falling_edge(CLK) используется для триггера, срабатывающего по переднему фронту.» – неверно: По заднему фронту.
+«Асинхронный вход проверяется после проверки фронта тактового сигнала.» – неверно: Он проверяется первым.</div>
+    
+  </div>
+</article><article class="q card qtype-single" id="q13" data-n="13" data-qtype="single"
+         data-correct='[2]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">13.</span> Чтение выходного порта (T-триггер)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Какое утверждение о приведенном коде верно?</div>
+
+  
+
+  <pre class="code vhdl">entity t_ff is
+    port ( T, CLK : in  std_logic;
+           Q      : out std_logic);
+end t_ff;
+
+architecture arch of t_ff is
+    signal t_tmp : std_logic;
+begin
+    tff: process (CLK)
+    begin
+        if (rising_edge(CLK)) then
+            t_tmp &lt;= T xor t_tmp;
+        end if;
+    end process tff;
+    Q &lt;= t_tmp;
+end arch;</pre>
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q13" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Код компилируется, но режим buffer использовать не рекомендуется</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q13" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Ошибка: промежуточный сигнал не объявлен</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q13" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">Код корректен: промежуточный сигнал читается и присваивается выходу</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q13" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">Ошибка: порт Q с режимом out используется в правой части присваивания</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Код корректен: промежуточный сигнал читается и присваивается выходу</div>
+    
+    
+    
+    
+  </div>
+</article><article class="q card qtype-single" id="q14" data-n="14" data-qtype="single"
+         data-correct='[0]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">14.</span> Чтение выходного порта (T-триггер)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Какое утверждение о приведенном коде верно?</div>
+
+  
+
+  <pre class="code vhdl">entity t_ff is
+    port ( T, CLK : in  std_logic;
+           Q      : buffer std_logic);
+end t_ff;
+
+architecture arch of t_ff is
+begin
+    tff: process (CLK)
+    begin
+        if (falling_edge(CLK)) then
+            Q &lt;= T xor Q;
+        end if;
+    end process tff;
+end arch;</pre>
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q14" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Код компилируется, но режим buffer использовать не рекомендуется</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q14" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Код корректен: промежуточный сигнал читается и присваивается выходу</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q14" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">Ошибка: промежуточный сигнал не объявлен</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q14" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">Ошибка: порт Q с режимом out используется в правой части присваивания</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Код компилируется, но режим buffer использовать не рекомендуется</div>
+    
+    
+    
+    
+  </div>
+</article><article class="q card qtype-single" id="q15" data-n="15" data-qtype="single"
+         data-correct='[3]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">15.</span> Чтение выходного порта (T-триггер)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Какое утверждение о приведенном коде верно?</div>
+
+  
+
+  <pre class="code vhdl">entity t_ff is
+    port ( T, CLK : in  std_logic;
+           Q      : out std_logic);
+end t_ff;
+
+architecture arch of t_ff is
+begin
+    tff: process (CLK)
+    begin
+        if (falling_edge(CLK)) then
+            Q &lt;= T xor Q;
+        end if;
+    end process tff;
+end arch;</pre>
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q15" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Код компилируется, но режим buffer использовать не рекомендуется</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q15" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Ошибка: промежуточный сигнал не объявлен</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q15" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">Код корректен: промежуточный сигнал читается и присваивается выходу</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q15" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">Ошибка: порт Q с режимом out используется в правой части присваивания</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Ошибка: порт Q с режимом out используется в правой части присваивания</div>
+    
+    
+    
+    
+  </div>
+</article><article class="q card qtype-single" id="q16" data-n="16" data-qtype="single"
+         data-correct='[1]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">16.</span> Выбор неверного утверждения (глава 7)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Выберите НЕВЕРНОЕ утверждение.</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q16" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Асинхронный сброс включают в список чувствительности процесса.</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q16" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Асинхронный вход проверяется после проверки фронта тактового сигнала.</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q16" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">Отсутствие ветви else в if может привести к созданию элемента памяти.</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q16" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">rising_edge(CLK) эквивалентно CLK&#39;event and CLK = &#39;1&#39;.</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Асинхронный вход проверяется после проверки фронта тактового сигнала.</div>
+    
+    
+    <div class="explanation">Он проверяется первым.</div>
+    
+  </div>
+</article><article class="q card qtype-single" id="q17" data-n="17" data-qtype="single"
+         data-correct='[2]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">17.</span> Выбор неверного утверждения (глава 7)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Выберите НЕВЕРНОЕ утверждение.</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q17" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Отсутствие ветви else в if может привести к созданию элемента памяти.</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q17" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">rising_edge(CLK) эквивалентно CLK&#39;event and CLK = &#39;1&#39;.</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q17" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">Функция falling_edge(CLK) используется для триггера, срабатывающего по переднему фронту.</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q17" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">Асинхронный сброс включают в список чувствительности процесса.</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Функция falling_edge(CLK) используется для триггера, срабатывающего по переднему фронту.</div>
+    
+    
+    <div class="explanation">По заднему фронту.</div>
+    
+  </div>
+</article><article class="q card qtype-single" id="q18" data-n="18" data-qtype="single"
+         data-correct='[3]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">18.</span> Выбор неверного утверждения (глава 7)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Выберите НЕВЕРНОЕ утверждение.</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q18" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">rising_edge(CLK) эквивалентно CLK&#39;event and CLK = &#39;1&#39;.</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q18" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Асинхронный сброс включают в список чувствительности процесса.</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q18" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">Отсутствие ветви else в if может привести к созданию элемента памяти.</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q18" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">Элементы памяти можно создать только в поведенческой модели.</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Элементы памяти можно создать только в поведенческой модели.</div>
+    
+    
+    <div class="explanation">И в потоковой тоже.</div>
+    
+  </div>
+</article><article class="q card qtype-single" id="q19" data-n="19" data-qtype="single"
+         data-correct='[3]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">19.</span> Выбор верного утверждения (глава 7)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Выберите ВЕРНОЕ утверждение.</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q19" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Защелка создается, когда выход задан для всех комбинаций входов.</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q19" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Режим buffer рекомендуется для чтения выходных портов.</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q19" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">Асинхронный вход проверяется после проверки фронта тактового сигнала.</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q19" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">rising_edge(CLK) эквивалентно CLK&#39;event and CLK = &#39;1&#39;.</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">rising_edge(CLK) эквивалентно CLK&#39;event and CLK = &#39;1&#39;.</div>
+    
+    
+    
+    
+  </div>
+</article><article class="q card qtype-single" id="q20" data-n="20" data-qtype="single"
+         data-correct='[3]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">20.</span> Выбор верного утверждения (глава 7)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Выберите ВЕРНОЕ утверждение.</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q20" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Режим buffer рекомендуется для чтения выходных портов.</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q20" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Защелка создается, когда выход задан для всех комбинаций входов.</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q20" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">Асинхронный вход проверяется после проверки фронта тактового сигнала.</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q20" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">Отсутствие ветви else в if может привести к созданию элемента памяти.</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Отсутствие ветви else в if может привести к созданию элемента памяти.</div>
+    
+    
+    
+    
+  </div>
+</article><article class="q card qtype-single" id="q21" data-n="21" data-qtype="single"
+         data-correct='[0]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">21.</span> Выбор верного утверждения (глава 7)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Выберите ВЕРНОЕ утверждение.</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q21" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Асинхронный сброс включают в список чувствительности процесса.</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q21" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Защелка создается, когда выход задан для всех комбинаций входов.</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q21" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">Режим buffer рекомендуется для чтения выходных портов.</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q21" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">Асинхронный вход проверяется после проверки фронта тактового сигнала.</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Асинхронный сброс включают в список чувствительности процесса.</div>
+    
+    
+    
+    
+  </div>
+</article><article class="q card qtype-multi" id="q22" data-n="22" data-qtype="multi"
+         data-correct='[2, 4]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">22.</span> Список чувствительности триггера</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Отметьте ВСЕ сигналы, которые должны входить в список чувствительности процесса ff_proc.</div>
+
+  
+
+  <pre class="code vhdl">library IEEE;
+use IEEE.std_logic_1164.all;
+
+entity my_ff is
+    port ( D, S, CE, CLK : in  std_logic;
+           Q             : out std_logic);
+end my_ff;
+
+architecture behav of my_ff is
+begin
+    ff_proc: process( ? )
+    begin
+        if (S = &#39;1&#39;) then
+            Q &lt;= &#39;1&#39;;
+        elsif (rising_edge(CLK)) then
+            if (CE = &#39;1&#39;) then
+                Q &lt;= D;
+            end if;
+        end if;
+    end process ff_proc;
+end behav;</pre>
+
+  
+    <div class="options opts-code">
+      
+        <label class="opt" data-i="0">
+          <input type="checkbox" name="q22" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text mono">CE</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="checkbox" name="q22" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text mono">D</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="checkbox" name="q22" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text mono">CLK</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="checkbox" name="q22" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text mono">Q</span>
+        </label>
+      
+        <label class="opt" data-i="4">
+          <input type="checkbox" name="q22" value="4">
+          <span class="opt-letter">Д</span>
+          <span class="opt-text mono">S</span>
+        </label>
+      
+    </div>
+    <div class="hint">Выберите все правильные ответы.</div>
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text mono">CLK; S</div>
+    
+    
+    <div class="explanation">В список включают тактовый сигнал и асинхронные входы; синхронные входы, данные и разрешение проверяются только по фронту и в список не входят.</div>
+    
+  </div>
+</article><article class="q card qtype-multi" id="q23" data-n="23" data-qtype="multi"
+         data-correct='[0, 3]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">23.</span> Список чувствительности триггера</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Отметьте ВСЕ сигналы, которые должны входить в список чувствительности процесса ff_proc.</div>
+
+  
+
+  <pre class="code vhdl">library IEEE;
+use IEEE.std_logic_1164.all;
+
+entity my_ff is
+    port ( T, R, CLK : in  std_logic;
+           Q         : out std_logic);
+end my_ff;
+
+architecture behav of my_ff is
+    signal q_tmp : std_logic;
+begin
+    ff_proc: process( ? )
+    begin
+        if (R = &#39;0&#39;) then
+            q_tmp &lt;= &#39;0&#39;;
+        elsif (rising_edge(CLK)) then
+            q_tmp &lt;= T xor q_tmp;
+        end if;
+    end process ff_proc;
+    Q &lt;= q_tmp;
+end behav;</pre>
+
+  
+    <div class="options opts-code">
+      
+        <label class="opt" data-i="0">
+          <input type="checkbox" name="q23" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text mono">R</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="checkbox" name="q23" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text mono">Q</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="checkbox" name="q23" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text mono">T</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="checkbox" name="q23" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text mono">CLK</span>
+        </label>
+      
+    </div>
+    <div class="hint">Выберите все правильные ответы.</div>
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text mono">CLK; R</div>
+    
+    
+    <div class="explanation">В список включают тактовый сигнал и асинхронные входы; синхронные входы, данные и разрешение проверяются только по фронту и в список не входят.</div>
+    
+  </div>
+</article><article class="q card qtype-multi" id="q24" data-n="24" data-qtype="multi"
+         data-correct='[0]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">24.</span> Список чувствительности триггера</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Отметьте ВСЕ сигналы, которые должны входить в список чувствительности процесса ff_proc.</div>
+
+  
+
+  <pre class="code vhdl">library IEEE;
+use IEEE.std_logic_1164.all;
+
+entity my_ff is
+    port ( D, R, CLK : in  std_logic;
+           Q         : out std_logic);
+end my_ff;
+
+architecture behav of my_ff is
+begin
+    ff_proc: process( ? )
+    begin
+        if (rising_edge(CLK)) then
+            if (R = &#39;1&#39;) then
+                Q &lt;= &#39;0&#39;;
+            else
+                Q &lt;= D;
+            end if;
+        end if;
+    end process ff_proc;
+end behav;</pre>
+
+  
+    <div class="options opts-code">
+      
+        <label class="opt" data-i="0">
+          <input type="checkbox" name="q24" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text mono">CLK</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="checkbox" name="q24" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text mono">Q</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="checkbox" name="q24" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text mono">R</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="checkbox" name="q24" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text mono">D</span>
+        </label>
+      
+    </div>
+    <div class="hint">Выберите все правильные ответы.</div>
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text mono">CLK</div>
+    
+    
+    <div class="explanation">В список включают тактовый сигнал и асинхронные входы; синхронные входы, данные и разрешение проверяются только по фронту и в список не входят.</div>
+    
+  </div>
+</article><article class="q card qtype-truefalse" id="q25" data-n="25" data-qtype="truefalse"
+         data-correct='[0]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">25.</span> Верно/неверно (глава 7)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Верно ли утверждение?
+«Отсутствие ветви else в if может привести к созданию элемента памяти.»</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q25" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Верно</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q25" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Неверно</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Верно</div>
+    
+    
+    <div class="explanation">Утверждение верно.</div>
+    
+  </div>
+</article><article class="q card qtype-truefalse" id="q26" data-n="26" data-qtype="truefalse"
+         data-correct='[1]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">26.</span> Верно/неверно (глава 7)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Верно ли утверждение?
+«Функция falling_edge(CLK) используется для триггера, срабатывающего по переднему фронту.»</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q26" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Верно</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q26" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Неверно</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Неверно</div>
+    
+    
+    <div class="explanation">По заднему фронту.</div>
+    
+  </div>
+</article><article class="q card qtype-truefalse" id="q27" data-n="27" data-qtype="truefalse"
+         data-correct='[0]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">27.</span> Верно/неверно (глава 7)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Верно ли утверждение?
+«rising_edge(CLK) эквивалентно CLK&#39;event and CLK = &#39;1&#39;.»</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q27" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Верно</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q27" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Неверно</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Верно</div>
+    
+    
+    <div class="explanation">Утверждение верно.</div>
+    
+  </div>
+</article>
+    </div>
+    <nav class="pager">
+      <a class="btn" href="chapter06.html">← Глава 6</a>
+      <a class="btn" href="chapter08.html">Глава 8 →</a>
+    </nav>
+  </div>
+</div>
+
+</main>
+<footer class="footer">Задания для самопроверки к книге «VHDL без ограничений»</footer>
+<script src="app.js"></script>
+<script>initTest();</script>
+</body>
+</html>

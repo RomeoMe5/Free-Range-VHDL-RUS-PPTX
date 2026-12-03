@@ -1,0 +1,1959 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Глава 8. Конечные автоматы – Задания к книге «VHDL без ограничений»</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">VHDL · задания к книге</a>
+</header>
+<main class="container">
+  
+<a class="btn small" href="index.html">← Все главы</a>
+<h1>Глава 8. Конечные автоматы</h1>
+<div class="test-layout">
+  <aside class="test-side">
+    <div class="sticky">
+      <div class="score" id="score">Отвечено: 0 / 27</div>
+      <div class="qnav" id="qnav">
+        <a href="#q1" data-n="1">1</a><a href="#q2" data-n="2">2</a><a href="#q3" data-n="3">3</a><a href="#q4" data-n="4">4</a><a href="#q5" data-n="5">5</a><a href="#q6" data-n="6">6</a><a href="#q7" data-n="7">7</a><a href="#q8" data-n="8">8</a><a href="#q9" data-n="9">9</a><a href="#q10" data-n="10">10</a><a href="#q11" data-n="11">11</a><a href="#q12" data-n="12">12</a><a href="#q13" data-n="13">13</a><a href="#q14" data-n="14">14</a><a href="#q15" data-n="15">15</a><a href="#q16" data-n="16">16</a><a href="#q17" data-n="17">17</a><a href="#q18" data-n="18">18</a><a href="#q19" data-n="19">19</a><a href="#q20" data-n="20">20</a><a href="#q21" data-n="21">21</a><a href="#q22" data-n="22">22</a><a href="#q23" data-n="23">23</a><a href="#q24" data-n="24">24</a><a href="#q25" data-n="25">25</a><a href="#q26" data-n="26">26</a><a href="#q27" data-n="27">27</a>
+      </div>
+      <div class="btn-col">
+        <button class="btn" id="check-all">Проверить все</button>
+        <button class="btn" id="reset-all">Сбросить ответы</button>
+      </div>
+    </div>
+  </aside>
+  <div>
+    <div class="questions">
+      <article class="q card qtype-single" id="q1" data-n="1" data-qtype="single"
+         data-correct='[2]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">1.</span> Атрибут ENUM_ENCODING</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Какой двоичный код будет иметь состояние sA?</div>
+
+  
+
+  <pre class="code vhdl">type state_type is (sA, sB, sC, sD, sE, sF);
+attribute ENUM_ENCODING : STRING;
+attribute ENUM_ENCODING of state_type : type is &#34;100000 010000 001000 000100 000010 000001&#34;;</pre>
+
+  
+    <div class="options opts-code">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q1" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text mono">&#34;010000&#34;</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q1" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text mono">&#34;001000&#34;</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q1" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text mono">&#34;100000&#34;</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q1" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text mono">&#34;000100&#34;</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text mono">&#34;100000&#34;</div>
+    
+    
+    <div class="explanation">Коды в строке атрибута перечисляются в порядке объявления состояний.</div>
+    
+  </div>
+</article><article class="q card qtype-single" id="q2" data-n="2" data-qtype="single"
+         data-correct='[0]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">2.</span> Атрибут ENUM_ENCODING</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Какой двоичный код будет иметь состояние ST0?</div>
+
+  
+
+  <pre class="code vhdl">type state_type is (ST0, ST1, ST2, ST3, ST4, ST5);
+attribute ENUM_ENCODING : STRING;
+attribute ENUM_ENCODING of state_type : type is &#34;000 001 010 011 100 101&#34;;</pre>
+
+  
+    <div class="options opts-code">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q2" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text mono">&#34;000&#34;</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q2" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text mono">&#34;010&#34;</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q2" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text mono">&#34;011&#34;</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q2" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text mono">&#34;001&#34;</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text mono">&#34;000&#34;</div>
+    
+    
+    <div class="explanation">Коды в строке атрибута перечисляются в порядке объявления состояний.</div>
+    
+  </div>
+</article><article class="q card qtype-single" id="q3" data-n="3" data-qtype="single"
+         data-correct='[0]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">3.</span> Атрибут ENUM_ENCODING</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Какой двоичный код будет иметь состояние ST1?</div>
+
+  
+
+  <pre class="code vhdl">type state_type is (ST0, ST1, ST2);
+attribute ENUM_ENCODING : STRING;
+attribute ENUM_ENCODING of state_type : type is &#34;00 01 11&#34;;</pre>
+
+  
+    <div class="options opts-code">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q3" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text mono">&#34;01&#34;</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q3" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text mono">&#34;11&#34;</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q3" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text mono">&#34;10&#34;</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q3" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text mono">&#34;00&#34;</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text mono">&#34;01&#34;</div>
+    
+    
+    <div class="explanation">Коды в строке атрибута перечисляются в порядке объявления состояний.</div>
+    
+  </div>
+</article><article class="q card qtype-single" id="q4" data-n="4" data-qtype="single"
+         data-correct='[2]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">4.</span> Число триггеров для FSM</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Сколько триггеров потребуется для хранения состояния автомата с 8 состояниями при унитарном (one-hot) кодировании?</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q4" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">7</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q4" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">9</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q4" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">8</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q4" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">3</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">8</div>
+    
+    
+    <div class="explanation">Двоичное кодирование: ⌈log2(N)⌉ триггеров; унитарное: N триггеров.</div>
+    
+  </div>
+</article><article class="q card qtype-single" id="q5" data-n="5" data-qtype="single"
+         data-correct='[2]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">5.</span> Число триггеров для FSM</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Сколько триггеров потребуется для хранения состояния автомата с 17 состояниями при двоичном (полном) кодировании?</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q5" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">17</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q5" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">4</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q5" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">5</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q5" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">6</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">5</div>
+    
+    
+    <div class="explanation">Двоичное кодирование: ⌈log2(N)⌉ триггеров; унитарное: N триггеров.</div>
+    
+  </div>
+</article><article class="q card qtype-single" id="q6" data-n="6" data-qtype="single"
+         data-correct='[2]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">6.</span> Число триггеров для FSM</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Сколько триггеров потребуется для хранения состояния автомата с 2 состояниями при двоичном (полном) кодировании?</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q6" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">2</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q6" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">3</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q6" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">1</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">1</div>
+    
+    
+    <div class="explanation">Двоичное кодирование: ⌈log2(N)⌉ триггеров; унитарное: N триггеров.</div>
+    
+  </div>
+</article><article class="q card qtype-single" id="q7" data-n="7" data-qtype="single"
+         data-correct='[2]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">7.</span> Моделирование работы автомата</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">После сброса (RESET = &#39;1&#39;, затем &#39;0&#39;) на вход X перед каждым из 4 передних фронтов CLK подаются значения: 0 1 0 1. В каком состоянии окажется автомат после последнего фронта?</div>
+
+  
+
+  <pre class="code vhdl">library IEEE;
+use IEEE.std_logic_1164.all;
+
+entity my_fsm is
+    port ( X, CLK, RESET : in  std_logic;
+           Z             : out std_logic);
+end my_fsm;
+
+architecture fsm of my_fsm is
+    type state_type is (ST0, ST1, ST2, ST3);
+    signal PS, NS : state_type;
+begin
+    sync_proc: process(CLK, NS, RESET)
+    begin
+        if (RESET = &#39;1&#39;) then
+            PS &lt;= ST0;
+        elsif (rising_edge(CLK)) then
+            PS &lt;= NS;
+        end if;
+    end process sync_proc;
+
+    comb_proc: process(PS, X)
+    begin
+        Z &lt;= &#39;0&#39;;
+        case PS is
+            when ST0 =&gt;
+                Z &lt;= &#39;0&#39;;
+                if (X = &#39;0&#39;) then NS &lt;= ST2;
+                else NS &lt;= ST0;
+                end if;
+            when ST1 =&gt;
+                Z &lt;= &#39;1&#39;;
+                if (X = &#39;0&#39;) then NS &lt;= ST3;
+                else NS &lt;= ST1;
+                end if;
+            when ST2 =&gt;
+                Z &lt;= &#39;1&#39;;
+                if (X = &#39;0&#39;) then NS &lt;= ST0;
+                else NS &lt;= ST3;
+                end if;
+            when ST3 =&gt;
+                Z &lt;= &#39;1&#39;;
+                if (X = &#39;0&#39;) then NS &lt;= ST3;
+                else NS &lt;= ST1;
+                end if;
+            when others =&gt;
+                Z &lt;= &#39;0&#39;; NS &lt;= ST0;
+        end case;
+    end process comb_proc;
+end fsm;</pre>
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q7" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">ST0</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q7" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">ST3</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q7" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">ST1</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q7" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">ST2</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">ST1</div>
+    
+    
+    <div class="explanation">Последовательность состояний: ST0 → ST2 → ST3 → ST3 → ST1</div>
+    
+  </div>
+</article><article class="q card qtype-single" id="q8" data-n="8" data-qtype="single"
+         data-correct='[2]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">8.</span> Моделирование работы автомата</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">После сброса на вход X подаются значения 0 0 0 0 0 (каждое – в течение одного такта, до фронта). Каковы значения выхода Z в каждом такте (непосредственно перед фронтом)?</div>
+
+  
+
+  <pre class="code vhdl">library IEEE;
+use IEEE.std_logic_1164.all;
+
+entity my_fsm is
+    port ( X, CLK, RESET : in  std_logic;
+           Z             : out std_logic);
+end my_fsm;
+
+architecture fsm of my_fsm is
+    type state_type is (ST0, ST1);
+    signal PS, NS : state_type;
+begin
+    sync_proc: process(CLK, NS, RESET)
+    begin
+        if (RESET = &#39;1&#39;) then
+            PS &lt;= ST0;
+        elsif (rising_edge(CLK)) then
+            PS &lt;= NS;
+        end if;
+    end process sync_proc;
+
+    comb_proc: process(PS, X)
+    begin
+        Z &lt;= &#39;0&#39;;
+        case PS is
+            when ST0 =&gt;
+                if (X = &#39;0&#39;) then NS &lt;= ST0; Z &lt;= &#39;0&#39;;
+                else NS &lt;= ST1; Z &lt;= &#39;1&#39;;
+                end if;
+            when ST1 =&gt;
+                if (X = &#39;0&#39;) then NS &lt;= ST1; Z &lt;= &#39;0&#39;;
+                else NS &lt;= ST1; Z &lt;= &#39;0&#39;;
+                end if;
+            when others =&gt;
+                Z &lt;= &#39;0&#39;; NS &lt;= ST0;
+        end case;
+    end process comb_proc;
+end fsm;</pre>
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q8" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">0 0 0 1 0</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q8" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">0 0 0 0 1</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q8" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">0 0 0 0 0</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q8" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">0 0 1 0 0</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">0 0 0 0 0</div>
+    
+    
+    <div class="explanation">Состояния: ST0 → ST0 → ST0 → ST0 → ST0 → ST0</div>
+    
+  </div>
+</article><article class="q card qtype-single" id="q9" data-n="9" data-qtype="single"
+         data-correct='[1]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">9.</span> Моделирование работы автомата</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">После сброса на вход X перед каждым передним фронтом CLK подаются значения 1 1 1 1. Каковы значения выхода Z после каждого фронта?</div>
+
+  
+
+  <pre class="code vhdl">library IEEE;
+use IEEE.std_logic_1164.all;
+
+entity my_fsm is
+    port ( X, CLK, RESET : in  std_logic;
+           Z             : out std_logic);
+end my_fsm;
+
+architecture fsm of my_fsm is
+    type state_type is (ST0, ST1, ST2, ST3);
+    signal PS, NS : state_type;
+begin
+    sync_proc: process(CLK, NS, RESET)
+    begin
+        if (RESET = &#39;1&#39;) then
+            PS &lt;= ST0;
+        elsif (rising_edge(CLK)) then
+            PS &lt;= NS;
+        end if;
+    end process sync_proc;
+
+    comb_proc: process(PS, X)
+    begin
+        Z &lt;= &#39;0&#39;;
+        case PS is
+            when ST0 =&gt;
+                Z &lt;= &#39;1&#39;;
+                if (X = &#39;0&#39;) then NS &lt;= ST2;
+                else NS &lt;= ST0;
+                end if;
+            when ST1 =&gt;
+                Z &lt;= &#39;0&#39;;
+                if (X = &#39;0&#39;) then NS &lt;= ST2;
+                else NS &lt;= ST2;
+                end if;
+            when ST2 =&gt;
+                Z &lt;= &#39;1&#39;;
+                if (X = &#39;0&#39;) then NS &lt;= ST3;
+                else NS &lt;= ST3;
+                end if;
+            when ST3 =&gt;
+                Z &lt;= &#39;1&#39;;
+                if (X = &#39;0&#39;) then NS &lt;= ST1;
+                else NS &lt;= ST2;
+                end if;
+            when others =&gt;
+                Z &lt;= &#39;0&#39;; NS &lt;= ST0;
+        end case;
+    end process comb_proc;
+end fsm;</pre>
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q9" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">0 1 1 1</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q9" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">1 1 1 1</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q9" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">1 1 0 1</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q9" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">1 0 1 1</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">1 1 1 1</div>
+    
+    
+    <div class="explanation">Состояния: ST0 → ST0 → ST0 → ST0 → ST0</div>
+    
+  </div>
+</article><article class="q card qtype-single" id="q10" data-n="10" data-qtype="single"
+         data-correct='[1]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">10.</span> Максимальное число состояний</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Какое максимальное число состояний автомата можно закодировать с помощью 2 триггеров при двоичном кодировании?</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q10" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">2</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q10" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">4</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q10" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">3</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">4</div>
+    
+    
+    
+    
+  </div>
+</article><article class="q card qtype-single" id="q11" data-n="11" data-qtype="single"
+         data-correct='[0]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">11.</span> Максимальное число состояний</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Какое максимальное число состояний автомата можно закодировать с помощью 5 триггеров при унитарном кодировании?</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q11" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">5</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q11" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">6</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q11" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">10</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q11" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">32</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">5</div>
+    
+    
+    
+    
+  </div>
+</article><article class="q card qtype-single" id="q12" data-n="12" data-qtype="single"
+         data-correct='[3]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">12.</span> Максимальное число состояний</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Какое максимальное число состояний автомата можно закодировать с помощью 6 триггеров при двоичном кодировании?</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q12" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">6</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q12" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">7</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q12" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">12</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q12" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">64</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">64</div>
+    
+    
+    
+    
+  </div>
+</article><article class="q card qtype-multi" id="q13" data-n="13" data-qtype="multi"
+         data-correct='[0, 1, 4]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">13.</span> Выбор всех верных утверждений (глава 8)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Выберите ВСЕ верные утверждения.</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="checkbox" name="q13" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Атрибут ENUM_ENCODING позволяет явно задать коды состояний.</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="checkbox" name="q13" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Стандартная реализация FSM в книге использует синхронный и комбинационный процессы.</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="checkbox" name="q13" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">Для 16 состояний при двоичном кодировании нужно 16 триггеров.</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="checkbox" name="q13" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">Выход Мура назначается внутри оператора if, проверяющего вход.</span>
+        </label>
+      
+        <label class="opt" data-i="4">
+          <input type="checkbox" name="q13" value="4">
+          <span class="opt-letter">Д</span>
+          <span class="opt-text ">Предустановка выходов в начале комбинационного процесса предотвращает защелки.</span>
+        </label>
+      
+    </div>
+    <div class="hint">Выберите все правильные ответы.</div>
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Атрибут ENUM_ENCODING позволяет явно задать коды состояний.; Стандартная реализация FSM в книге использует синхронный и комбинационный процессы.; Предустановка выходов в начале комбинационного процесса предотвращает защелки.</div>
+    
+    
+    <div class="explanation">«Атрибут ENUM_ENCODING позволяет явно задать коды состояний.» – верно
+«Стандартная реализация FSM в книге использует синхронный и комбинационный процессы.» – верно
+«Предустановка выходов в начале комбинационного процесса предотвращает защелки.» – верно
+«Для 16 состояний при двоичном кодировании нужно 16 триггеров.» – неверно: Нужно 4.
+«Выход Мура назначается внутри оператора if, проверяющего вход.» – неверно: Так назначаются выходы Мили.</div>
+    
+  </div>
+</article><article class="q card qtype-multi" id="q14" data-n="14" data-qtype="multi"
+         data-correct='[3, 4]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">14.</span> Выбор всех верных утверждений (глава 8)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Выберите ВСЕ верные утверждения.</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="checkbox" name="q14" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Для 16 состояний при двоичном кодировании нужно 16 триггеров.</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="checkbox" name="q14" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Тип state_type является встроенным типом VHDL.</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="checkbox" name="q14" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">Унитарное кодирование всегда дает больший и более медленный автомат.</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="checkbox" name="q14" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">При унитарном кодировании число триггеров равно числу состояний.</span>
+        </label>
+      
+        <label class="opt" data-i="4">
+          <input type="checkbox" name="q14" value="4">
+          <span class="opt-letter">Д</span>
+          <span class="opt-text ">Выходы автомата Мура зависят только от текущего состояния.</span>
+        </label>
+      
+    </div>
+    <div class="hint">Выберите все правильные ответы.</div>
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Выходы автомата Мура зависят только от текущего состояния.; При унитарном кодировании число триггеров равно числу состояний.</div>
+    
+    
+    <div class="explanation">«Выходы автомата Мура зависят только от текущего состояния.» – верно
+«При унитарном кодировании число триггеров равно числу состояний.» – верно
+«Тип state_type является встроенным типом VHDL.» – неверно: Это пользовательский перечислимый тип.
+«Унитарное кодирование всегда дает больший и более медленный автомат.» – неверно: Часто получается более компактная и быстрая логика.
+«Для 16 состояний при двоичном кодировании нужно 16 триггеров.» – неверно: Нужно 4.</div>
+    
+  </div>
+</article><article class="q card qtype-multi" id="q15" data-n="15" data-qtype="multi"
+         data-correct='[3]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">15.</span> Выбор всех верных утверждений (глава 8)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Выберите ВСЕ верные утверждения.</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="checkbox" name="q15" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Выход Мура назначается внутри оператора if, проверяющего вход.</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="checkbox" name="q15" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Выходы автомата Мили зависят только от входов.</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="checkbox" name="q15" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">Тип state_type является встроенным типом VHDL.</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="checkbox" name="q15" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">Атрибут ENUM_ENCODING позволяет явно задать коды состояний.</span>
+        </label>
+      
+        <label class="opt" data-i="4">
+          <input type="checkbox" name="q15" value="4">
+          <span class="opt-letter">Д</span>
+          <span class="opt-text ">Для 16 состояний при двоичном кодировании нужно 16 триггеров.</span>
+        </label>
+      
+    </div>
+    <div class="hint">Выберите все правильные ответы.</div>
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Атрибут ENUM_ENCODING позволяет явно задать коды состояний.</div>
+    
+    
+    <div class="explanation">«Атрибут ENUM_ENCODING позволяет явно задать коды состояний.» – верно
+«Выход Мура назначается внутри оператора if, проверяющего вход.» – неверно: Так назначаются выходы Мили.
+«Тип state_type является встроенным типом VHDL.» – неверно: Это пользовательский перечислимый тип.
+«Выходы автомата Мили зависят только от входов.» – неверно: От входов и текущего состояния.
+«Для 16 состояний при двоичном кодировании нужно 16 триггеров.» – неверно: Нужно 4.</div>
+    
+  </div>
+</article><article class="q card qtype-single" id="q16" data-n="16" data-qtype="single"
+         data-correct='[1]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">16.</span> Один переход автомата</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Текущее состояние PS = ST1, вход X = &#39;0&#39;. Какие значения сформирует комбинационный процесс для NS и Z?</div>
+
+  
+
+  <pre class="code vhdl">library IEEE;
+use IEEE.std_logic_1164.all;
+
+entity my_fsm is
+    port ( X, CLK, RESET : in  std_logic;
+           Z             : out std_logic);
+end my_fsm;
+
+architecture fsm of my_fsm is
+    type state_type is (ST0, ST1, ST2);
+    signal PS, NS : state_type;
+begin
+    sync_proc: process(CLK, NS, RESET)
+    begin
+        if (RESET = &#39;1&#39;) then
+            PS &lt;= ST0;
+        elsif (rising_edge(CLK)) then
+            PS &lt;= NS;
+        end if;
+    end process sync_proc;
+
+    comb_proc: process(PS, X)
+    begin
+        Z &lt;= &#39;0&#39;;
+        case PS is
+            when ST0 =&gt;
+                Z &lt;= &#39;1&#39;;
+                if (X = &#39;0&#39;) then NS &lt;= ST1;
+                else NS &lt;= ST2;
+                end if;
+            when ST1 =&gt;
+                Z &lt;= &#39;1&#39;;
+                if (X = &#39;0&#39;) then NS &lt;= ST0;
+                else NS &lt;= ST0;
+                end if;
+            when ST2 =&gt;
+                Z &lt;= &#39;0&#39;;
+                if (X = &#39;0&#39;) then NS &lt;= ST1;
+                else NS &lt;= ST2;
+                end if;
+            when others =&gt;
+                Z &lt;= &#39;0&#39;; NS &lt;= ST0;
+        end case;
+    end process comb_proc;
+end fsm;</pre>
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q16" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">NS = ST1, Z = &#39;1&#39;</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q16" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">NS = ST0, Z = &#39;1&#39;</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q16" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">NS = ST0, Z = &#39;0&#39;</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q16" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">NS = ST1, Z = &#39;0&#39;</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">NS = ST0, Z = &#39;1&#39;</div>
+    
+    
+    
+    
+  </div>
+</article><article class="q card qtype-single" id="q17" data-n="17" data-qtype="single"
+         data-correct='[2]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">17.</span> Один переход автомата</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Текущее состояние PS = ST0, вход X = &#39;1&#39;. Какие значения сформирует комбинационный процесс для NS и Z?</div>
+
+  
+
+  <pre class="code vhdl">library IEEE;
+use IEEE.std_logic_1164.all;
+
+entity my_fsm is
+    port ( X, CLK, RESET : in  std_logic;
+           Z             : out std_logic);
+end my_fsm;
+
+architecture fsm of my_fsm is
+    type state_type is (ST0, ST1, ST2, ST3);
+    signal PS, NS : state_type;
+begin
+    sync_proc: process(CLK, NS, RESET)
+    begin
+        if (RESET = &#39;1&#39;) then
+            PS &lt;= ST0;
+        elsif (rising_edge(CLK)) then
+            PS &lt;= NS;
+        end if;
+    end process sync_proc;
+
+    comb_proc: process(PS, X)
+    begin
+        Z &lt;= &#39;0&#39;;
+        case PS is
+            when ST0 =&gt;
+                Z &lt;= &#39;0&#39;;
+                if (X = &#39;0&#39;) then NS &lt;= ST1;
+                else NS &lt;= ST3;
+                end if;
+            when ST1 =&gt;
+                Z &lt;= &#39;1&#39;;
+                if (X = &#39;0&#39;) then NS &lt;= ST1;
+                else NS &lt;= ST2;
+                end if;
+            when ST2 =&gt;
+                Z &lt;= &#39;1&#39;;
+                if (X = &#39;0&#39;) then NS &lt;= ST1;
+                else NS &lt;= ST2;
+                end if;
+            when ST3 =&gt;
+                Z &lt;= &#39;1&#39;;
+                if (X = &#39;0&#39;) then NS &lt;= ST0;
+                else NS &lt;= ST2;
+                end if;
+            when others =&gt;
+                Z &lt;= &#39;0&#39;; NS &lt;= ST0;
+        end case;
+    end process comb_proc;
+end fsm;</pre>
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q17" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">NS = ST2, Z = &#39;1&#39;</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q17" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">NS = ST2, Z = &#39;0&#39;</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q17" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">NS = ST3, Z = &#39;0&#39;</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q17" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">NS = ST3, Z = &#39;1&#39;</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">NS = ST3, Z = &#39;0&#39;</div>
+    
+    
+    
+    
+  </div>
+</article><article class="q card qtype-single" id="q18" data-n="18" data-qtype="single"
+         data-correct='[1]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">18.</span> Один переход автомата</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Текущее состояние PS = ST3, вход X = &#39;1&#39;. Какие значения сформирует комбинационный процесс для NS и Z?</div>
+
+  
+
+  <pre class="code vhdl">library IEEE;
+use IEEE.std_logic_1164.all;
+
+entity my_fsm is
+    port ( X, CLK, RESET : in  std_logic;
+           Z             : out std_logic);
+end my_fsm;
+
+architecture fsm of my_fsm is
+    type state_type is (ST0, ST1, ST2, ST3);
+    signal PS, NS : state_type;
+begin
+    sync_proc: process(CLK, NS, RESET)
+    begin
+        if (RESET = &#39;1&#39;) then
+            PS &lt;= ST0;
+        elsif (rising_edge(CLK)) then
+            PS &lt;= NS;
+        end if;
+    end process sync_proc;
+
+    comb_proc: process(PS, X)
+    begin
+        Z &lt;= &#39;0&#39;;
+        case PS is
+            when ST0 =&gt;
+                if (X = &#39;0&#39;) then NS &lt;= ST2; Z &lt;= &#39;0&#39;;
+                else NS &lt;= ST1; Z &lt;= &#39;0&#39;;
+                end if;
+            when ST1 =&gt;
+                if (X = &#39;0&#39;) then NS &lt;= ST0; Z &lt;= &#39;1&#39;;
+                else NS &lt;= ST3; Z &lt;= &#39;1&#39;;
+                end if;
+            when ST2 =&gt;
+                if (X = &#39;0&#39;) then NS &lt;= ST0; Z &lt;= &#39;0&#39;;
+                else NS &lt;= ST0; Z &lt;= &#39;1&#39;;
+                end if;
+            when ST3 =&gt;
+                if (X = &#39;0&#39;) then NS &lt;= ST3; Z &lt;= &#39;1&#39;;
+                else NS &lt;= ST2; Z &lt;= &#39;1&#39;;
+                end if;
+            when others =&gt;
+                Z &lt;= &#39;0&#39;; NS &lt;= ST0;
+        end case;
+    end process comb_proc;
+end fsm;</pre>
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q18" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">NS = ST1, Z = &#39;1&#39;</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q18" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">NS = ST2, Z = &#39;1&#39;</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q18" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">NS = ST3, Z = &#39;1&#39;</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q18" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">NS = ST0, Z = &#39;1&#39;</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">NS = ST2, Z = &#39;1&#39;</div>
+    
+    
+    
+    
+  </div>
+</article><article class="q card qtype-single" id="q19" data-n="19" data-qtype="single"
+         data-correct='[0]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">19.</span> Выбор неверного утверждения (глава 8)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Выберите НЕВЕРНОЕ утверждение.</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q19" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Унитарное кодирование всегда дает больший и более медленный автомат.</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q19" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Выходы автомата Мура зависят только от текущего состояния.</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q19" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">Стандартная реализация FSM в книге использует синхронный и комбинационный процессы.</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q19" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">При унитарном кодировании число триггеров равно числу состояний.</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Унитарное кодирование всегда дает больший и более медленный автомат.</div>
+    
+    
+    <div class="explanation">Часто получается более компактная и быстрая логика.</div>
+    
+  </div>
+</article><article class="q card qtype-single" id="q20" data-n="20" data-qtype="single"
+         data-correct='[1]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">20.</span> Выбор неверного утверждения (глава 8)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Выберите НЕВЕРНОЕ утверждение.</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q20" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Стандартная реализация FSM в книге использует синхронный и комбинационный процессы.</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q20" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Выход Мура назначается внутри оператора if, проверяющего вход.</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q20" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">При унитарном кодировании число триггеров равно числу состояний.</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q20" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">Выходы автомата Мура зависят только от текущего состояния.</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Выход Мура назначается внутри оператора if, проверяющего вход.</div>
+    
+    
+    <div class="explanation">Так назначаются выходы Мили.</div>
+    
+  </div>
+</article><article class="q card qtype-single" id="q21" data-n="21" data-qtype="single"
+         data-correct='[1]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">21.</span> Выбор неверного утверждения (глава 8)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Выберите НЕВЕРНОЕ утверждение.</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q21" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Выходы автомата Мура зависят только от текущего состояния.</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q21" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Тип state_type является встроенным типом VHDL.</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q21" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">При унитарном кодировании число триггеров равно числу состояний.</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q21" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">Стандартная реализация FSM в книге использует синхронный и комбинационный процессы.</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Тип state_type является встроенным типом VHDL.</div>
+    
+    
+    <div class="explanation">Это пользовательский перечислимый тип.</div>
+    
+  </div>
+</article><article class="q card qtype-single" id="q22" data-n="22" data-qtype="single"
+         data-correct='[3]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">22.</span> Выбор верного утверждения (глава 8)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Выберите ВЕРНОЕ утверждение.</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q22" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Выход Мура назначается внутри оператора if, проверяющего вход.</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q22" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Выходы автомата Мили зависят только от входов.</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q22" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">Для 16 состояний при двоичном кодировании нужно 16 триггеров.</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q22" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">Стандартная реализация FSM в книге использует синхронный и комбинационный процессы.</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Стандартная реализация FSM в книге использует синхронный и комбинационный процессы.</div>
+    
+    
+    
+    
+  </div>
+</article><article class="q card qtype-single" id="q23" data-n="23" data-qtype="single"
+         data-correct='[1]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">23.</span> Выбор верного утверждения (глава 8)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Выберите ВЕРНОЕ утверждение.</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q23" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Для 16 состояний при двоичном кодировании нужно 16 триггеров.</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q23" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Атрибут ENUM_ENCODING позволяет явно задать коды состояний.</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q23" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">Выход Мура назначается внутри оператора if, проверяющего вход.</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q23" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">Выходы автомата Мили зависят только от входов.</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Атрибут ENUM_ENCODING позволяет явно задать коды состояний.</div>
+    
+    
+    
+    
+  </div>
+</article><article class="q card qtype-single" id="q24" data-n="24" data-qtype="single"
+         data-correct='[1]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">24.</span> Выбор верного утверждения (глава 8)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Выберите ВЕРНОЕ утверждение.</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q24" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Для 16 состояний при двоичном кодировании нужно 16 триггеров.</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q24" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Предустановка выходов в начале комбинационного процесса предотвращает защелки.</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q24" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">Выходы автомата Мили зависят только от входов.</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q24" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">Выход Мура назначается внутри оператора if, проверяющего вход.</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Предустановка выходов в начале комбинационного процесса предотвращает защелки.</div>
+    
+    
+    
+    
+  </div>
+</article><article class="q card qtype-truefalse" id="q25" data-n="25" data-qtype="truefalse"
+         data-correct='[0]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">25.</span> Верно/неверно (глава 8)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Верно ли утверждение?
+«Стандартная реализация FSM в книге использует синхронный и комбинационный процессы.»</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q25" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Верно</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q25" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Неверно</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Верно</div>
+    
+    
+    <div class="explanation">Утверждение верно.</div>
+    
+  </div>
+</article><article class="q card qtype-truefalse" id="q26" data-n="26" data-qtype="truefalse"
+         data-correct='[1]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">26.</span> Верно/неверно (глава 8)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Верно ли утверждение?
+«Выход Мура назначается внутри оператора if, проверяющего вход.»</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q26" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Верно</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q26" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Неверно</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Неверно</div>
+    
+    
+    <div class="explanation">Так назначаются выходы Мили.</div>
+    
+  </div>
+</article><article class="q card qtype-truefalse" id="q27" data-n="27" data-qtype="truefalse"
+         data-correct='[0]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">27.</span> Верно/неверно (глава 8)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Верно ли утверждение?
+«Выходы автомата Мура зависят только от текущего состояния.»</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q27" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Верно</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q27" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Неверно</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Верно</div>
+    
+    
+    <div class="explanation">Утверждение верно.</div>
+    
+  </div>
+</article>
+    </div>
+    <nav class="pager">
+      <a class="btn" href="chapter07.html">← Глава 7</a>
+      <a class="btn" href="chapter09.html">Глава 9 →</a>
+    </nav>
+  </div>
+</div>
+
+</main>
+<footer class="footer">Задания для самопроверки к книге «VHDL без ограничений»</footer>
+<script src="app.js"></script>
+<script>initTest();</script>
+</body>
+</html>

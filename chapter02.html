@@ -1,0 +1,2473 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Глава 2. Инварианты VHDL – Задания к книге «VHDL без ограничений»</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">VHDL · задания к книге</a>
+</header>
+<main class="container">
+  
+<a class="btn small" href="index.html">← Все главы</a>
+<h1>Глава 2. Инварианты VHDL</h1>
+<div class="test-layout">
+  <aside class="test-side">
+    <div class="sticky">
+      <div class="score" id="score">Отвечено: 0 / 39</div>
+      <div class="qnav" id="qnav">
+        <a href="#q1" data-n="1">1</a><a href="#q2" data-n="2">2</a><a href="#q3" data-n="3">3</a><a href="#q4" data-n="4">4</a><a href="#q5" data-n="5">5</a><a href="#q6" data-n="6">6</a><a href="#q7" data-n="7">7</a><a href="#q8" data-n="8">8</a><a href="#q9" data-n="9">9</a><a href="#q10" data-n="10">10</a><a href="#q11" data-n="11">11</a><a href="#q12" data-n="12">12</a><a href="#q13" data-n="13">13</a><a href="#q14" data-n="14">14</a><a href="#q15" data-n="15">15</a><a href="#q16" data-n="16">16</a><a href="#q17" data-n="17">17</a><a href="#q18" data-n="18">18</a><a href="#q19" data-n="19">19</a><a href="#q20" data-n="20">20</a><a href="#q21" data-n="21">21</a><a href="#q22" data-n="22">22</a><a href="#q23" data-n="23">23</a><a href="#q24" data-n="24">24</a><a href="#q25" data-n="25">25</a><a href="#q26" data-n="26">26</a><a href="#q27" data-n="27">27</a><a href="#q28" data-n="28">28</a><a href="#q29" data-n="29">29</a><a href="#q30" data-n="30">30</a><a href="#q31" data-n="31">31</a><a href="#q32" data-n="32">32</a><a href="#q33" data-n="33">33</a><a href="#q34" data-n="34">34</a><a href="#q35" data-n="35">35</a><a href="#q36" data-n="36">36</a><a href="#q37" data-n="37">37</a><a href="#q38" data-n="38">38</a><a href="#q39" data-n="39">39</a>
+      </div>
+      <div class="btn-col">
+        <button class="btn" id="check-all">Проверить все</button>
+        <button class="btn" id="reset-all">Сбросить ответы</button>
+      </div>
+    </div>
+  </aside>
+  <div>
+    <div class="questions">
+      <article class="q card qtype-truefalse" id="q1" data-n="1" data-qtype="truefalse"
+         data-correct='[1]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">1.</span> Чувствительность к регистру и пробелам</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Утверждение: следующие две строки VHDL-кода эквивалентны. Верно ли оно?</div>
+
+  
+
+  <pre class="code vhdl">F &lt;= not (A and B and C);
+f &lt;= Not (a NanD b NANd c);</pre>
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q1" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Верно</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q1" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Неверно</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Неверно</div>
+    
+    
+    <div class="explanation">Изменен логический оператор – выражения не эквивалентны.</div>
+    
+  </div>
+</article><article class="q card qtype-truefalse" id="q2" data-n="2" data-qtype="truefalse"
+         data-correct='[0]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">2.</span> Чувствительность к регистру и пробелам</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Утверждение: следующие две строки VHDL-кода эквивалентны. Верно ли оно?</div>
+
+  
+
+  <pre class="code vhdl">nQ &lt;= In_a or In_b;
+nQ &lt;= IN_a Or in_B;  -- see p. 2</pre>
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q2" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Верно</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q2" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Неверно</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Верно</div>
+    
+    
+    <div class="explanation">Все после -- до конца строки – комментарий и на код не влияет.</div>
+    
+  </div>
+</article><article class="q card qtype-truefalse" id="q3" data-n="3" data-qtype="truefalse"
+         data-correct='[0]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">3.</span> Чувствительность к регистру и пробелам</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Утверждение: следующие две строки VHDL-кода эквивалентны. Верно ли оно?</div>
+
+  
+
+  <pre class="code vhdl">F &lt;= not (A and B and C);
+f &lt;= NOT (a And b aNd C);</pre>
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q3" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Верно</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q3" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Неверно</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Верно</div>
+    
+    
+    <div class="explanation">VHDL нечувствителен к регистру ключевых слов и идентификаторов.</div>
+    
+  </div>
+</article><article class="q card qtype-single" id="q4" data-n="4" data-qtype="single"
+         data-correct='[3]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">4.</span> Недопустимый идентификатор</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Какой из идентификаторов НЕ является допустимым в VHDL?</div>
+
+  
+
+  
+
+  
+    <div class="options opts-code">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q4" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text mono">mux_addr0</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q4" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text mono">bus_2_sum</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q4" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text mono">writeMux</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q4" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text mono">5timer_value0</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text mono">5timer_value0</div>
+    
+    
+    <div class="explanation">5timer_value0 – начинается с цифры.</div>
+    
+  </div>
+</article><article class="q card qtype-single" id="q5" data-n="5" data-qtype="single"
+         data-correct='[2]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">5.</span> Недопустимый идентификатор</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Какой из идентификаторов НЕ является допустимым в VHDL?</div>
+
+  
+
+  
+
+  
+    <div class="options opts-code">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q5" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text mono">clk_sel9</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q5" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text mono">shift_1_ctrl</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q5" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text mono">9key_flag</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q5" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text mono">dataMem</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text mono">9key_flag</div>
+    
+    
+    <div class="explanation">9key_flag – начинается с цифры.</div>
+    
+  </div>
+</article><article class="q card qtype-single" id="q6" data-n="6" data-qtype="single"
+         data-correct='[1]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">6.</span> Недопустимый идентификатор</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Какой из идентификаторов НЕ является допустимым в VHDL?</div>
+
+  
+
+  
+
+  
+    <div class="options opts-code">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q6" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text mono">addr_3_enable</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q6" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text mono">7read_pixel</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q6" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text mono">data_1_read</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q6" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text mono">data_bus</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text mono">7read_pixel</div>
+    
+    
+    <div class="explanation">7read_pixel – начинается с цифры.</div>
+    
+  </div>
+</article><article class="q card qtype-multi" id="q7" data-n="7" data-qtype="multi"
+         data-correct='[0]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">7.</span> Все допустимые идентификаторы</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Отметьте ВСЕ допустимые идентификаторы VHDL.</div>
+
+  
+
+  
+
+  
+    <div class="options opts-code">
+      
+        <label class="opt" data-i="0">
+          <input type="checkbox" name="q7" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text mono">led_write7</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="checkbox" name="q7" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text mono">load__carry</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="checkbox" name="q7" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text mono">ctrl_bus1_</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="checkbox" name="q7" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text mono">_state_addr2</span>
+        </label>
+      
+        <label class="opt" data-i="4">
+          <input type="checkbox" name="q7" value="4">
+          <span class="opt-letter">Д</span>
+          <span class="opt-text mono">pixel#read</span>
+        </label>
+      
+    </div>
+    <div class="hint">Выберите все правильные ответы.</div>
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text mono">led_write7</div>
+    
+    
+    <div class="explanation">ctrl_bus1_ – заканчивается подчеркиванием; _state_addr2 – начинается с подчеркивания; load__carry – содержит два подчеркивания подряд; pixel#read – содержит недопустимый символ</div>
+    
+  </div>
+</article><article class="q card qtype-multi" id="q8" data-n="8" data-qtype="multi"
+         data-correct='[2]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">8.</span> Все допустимые идентификаторы</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Отметьте ВСЕ допустимые идентификаторы VHDL.</div>
+
+  
+
+  
+
+  
+    <div class="options opts-code">
+      
+        <label class="opt" data-i="0">
+          <input type="checkbox" name="q8" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text mono">9clk_ready</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="checkbox" name="q8" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text mono">count-key</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="checkbox" name="q8" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text mono">state_value</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="checkbox" name="q8" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text mono">_ready_result</span>
+        </label>
+      
+        <label class="opt" data-i="4">
+          <input type="checkbox" name="q8" value="4">
+          <span class="opt-letter">Д</span>
+          <span class="opt-text mono">file</span>
+        </label>
+      
+    </div>
+    <div class="hint">Выберите все правильные ответы.</div>
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text mono">state_value</div>
+    
+    
+    <div class="explanation">count-key – содержит дефис (недопустимый символ); file – совпадает с зарезервированным словом; 9clk_ready – начинается с цифры; _ready_result – начинается с подчеркивания</div>
+    
+  </div>
+</article><article class="q card qtype-multi" id="q9" data-n="9" data-qtype="multi"
+         data-correct='[3]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">9.</span> Все допустимые идентификаторы</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Отметьте ВСЕ допустимые идентификаторы VHDL.</div>
+
+  
+
+  
+
+  
+    <div class="options opts-code">
+      
+        <label class="opt" data-i="0">
+          <input type="checkbox" name="q9" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text mono">mux_1_carry_</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="checkbox" name="q9" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text mono">label</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="checkbox" name="q9" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text mono">4write_flag</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="checkbox" name="q9" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text mono">uart_ctrl8</span>
+        </label>
+      
+        <label class="opt" data-i="4">
+          <input type="checkbox" name="q9" value="4">
+          <span class="opt-letter">Д</span>
+          <span class="opt-text mono">led__sel</span>
+        </label>
+      
+    </div>
+    <div class="hint">Выберите все правильные ответы.</div>
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text mono">uart_ctrl8</div>
+    
+    
+    <div class="explanation">4write_flag – начинается с цифры; label – совпадает с зарезервированным словом; led__sel – содержит два подчеркивания подряд; mux_1_carry_ – заканчивается подчеркиванием</div>
+    
+  </div>
+</article><article class="q card qtype-single" id="q10" data-n="10" data-qtype="single"
+         data-correct='[1]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">10.</span> Причина недопустимости идентификатора</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Почему идентификатор <code>key_data9_</code> недопустим в VHDL?</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q10" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Это зарезервированное слово VHDL</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q10" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Идентификатор не может заканчиваться подчеркиванием</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q10" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">Идентификатор слишком длинный</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q10" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">Идентификатор должен начинаться с буквы</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Идентификатор не может заканчиваться подчеркиванием</div>
+    
+    
+    
+    
+  </div>
+</article><article class="q card qtype-single" id="q11" data-n="11" data-qtype="single"
+         data-correct='[0]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">11.</span> Причина недопустимости идентификатора</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Почему идентификатор <code>state@write</code> недопустим в VHDL?</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q11" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Допустимы только буквы, цифры и символ «_»</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q11" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Идентификатор слишком длинный</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q11" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">В VHDL важен регистр букв</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q11" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">Нельзя использовать два подчеркивания подряд</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Допустимы только буквы, цифры и символ «_»</div>
+    
+    
+    
+    
+  </div>
+</article><article class="q card qtype-single" id="q12" data-n="12" data-qtype="single"
+         data-correct='[1]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">12.</span> Причина недопустимости идентификатора</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Почему идентификатор <code>led__ready</code> недопустим в VHDL?</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q12" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">В VHDL важен регистр букв</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q12" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Нельзя использовать два подчеркивания подряд</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q12" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">Допустимы только буквы, цифры и символ «_»</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q12" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">Это зарезервированное слово VHDL</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Нельзя использовать два подчеркивания подряд</div>
+    
+    
+    
+    
+  </div>
+</article><article class="q card qtype-single" id="q13" data-n="13" data-qtype="single"
+         data-correct='[2]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">13.</span> Допустимый идентификатор</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Какой из идентификаторов является допустимым в VHDL?</div>
+
+  
+
+  
+
+  
+    <div class="options opts-code">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q13" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text mono">7value_ctrl</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q13" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text mono">flag__load</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q13" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text mono">mem_1_temp</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q13" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text mono">key_data3_</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text mono">mem_1_temp</div>
+    
+    
+    <div class="explanation">7value_ctrl – начинается с цифры; flag__load – содержит два подчеркивания подряд; key_data3_ – заканчивается подчеркиванием</div>
+    
+  </div>
+</article><article class="q card qtype-single" id="q14" data-n="14" data-qtype="single"
+         data-correct='[3]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">14.</span> Допустимый идентификатор</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Какой из идентификаторов является допустимым в VHDL?</div>
+
+  
+
+  
+
+  
+    <div class="options opts-code">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q14" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text mono">ctrl__key</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q14" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text mono">8ctrl_sel</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q14" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text mono">word_3_sel_</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q14" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text mono">muxTimer</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text mono">muxTimer</div>
+    
+    
+    <div class="explanation">8ctrl_sel – начинается с цифры; ctrl__key – содержит два подчеркивания подряд; word_3_sel_ – заканчивается подчеркиванием</div>
+    
+  </div>
+</article><article class="q card qtype-single" id="q15" data-n="15" data-qtype="single"
+         data-correct='[0]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">15.</span> Допустимый идентификатор</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Какой из идентификаторов является допустимым в VHDL?</div>
+
+  
+
+  
+
+  
+    <div class="options opts-code">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q15" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text mono">value_count3</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q15" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text mono">ready__enable</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q15" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text mono">1result_uart3</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q15" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text mono">sel_data2_</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text mono">value_count3</div>
+    
+    
+    <div class="explanation">1result_uart3 – начинается с цифры; ready__enable – содержит два подчеркивания подряд; sel_data2_ – заканчивается подчеркиванием</div>
+    
+  </div>
+</article><article class="q card qtype-multi" id="q16" data-n="16" data-qtype="multi"
+         data-correct='[0]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">16.</span> Выбор всех верных утверждений (глава 2)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Выберите ВСЕ верные утверждения.</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="checkbox" name="q16" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Идентификатор не может содержать два подчеркивания подряд.</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="checkbox" name="q16" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">В VHDL многострочный комментарий оформляется как /* … */.</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="checkbox" name="q16" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">Идентификатор может начинаться с цифры, если дальше идут буквы.</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="checkbox" name="q16" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">Оператор case завершается конструкцией end switch.</span>
+        </label>
+      
+        <label class="opt" data-i="4">
+          <input type="checkbox" name="q16" value="4">
+          <span class="opt-letter">Д</span>
+          <span class="opt-text ">Идентификатор может заканчиваться символом подчеркивания.</span>
+        </label>
+      
+    </div>
+    <div class="hint">Выберите все правильные ответы.</div>
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Идентификатор не может содержать два подчеркивания подряд.</div>
+    
+    
+    <div class="explanation">«Идентификатор не может содержать два подчеркивания подряд.» – верно
+«Оператор case завершается конструкцией end switch.» – неверно: Используется end case.
+«Идентификатор может заканчиваться символом подчеркивания.» – неверно
+«Идентификатор может начинаться с цифры, если дальше идут буквы.» – неверно: Идентификатор начинается с буквы.
+«В VHDL многострочный комментарий оформляется как /* … */.» – неверно: В VHDL (в версии книги) блочных комментариев нет.</div>
+    
+  </div>
+</article><article class="q card qtype-multi" id="q17" data-n="17" data-qtype="multi"
+         data-correct='[1, 2, 3, 4]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">17.</span> Выбор всех верных утверждений (глава 2)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Выберите ВСЕ верные утверждения.</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="checkbox" name="q17" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">std_logic является зарезервированным словом VHDL.</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="checkbox" name="q17" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Каждый оператор VHDL завершается точкой с запятой.</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="checkbox" name="q17" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">VHDL нечувствителен к регистру ключевых слов и идентификаторов.</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="checkbox" name="q17" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">Комментарий в VHDL начинается с «--» и продолжается до конца строки.</span>
+        </label>
+      
+        <label class="opt" data-i="4">
+          <input type="checkbox" name="q17" value="4">
+          <span class="opt-letter">Д</span>
+          <span class="opt-text ">Слова and, or, xor являются зарезервированными в VHDL.</span>
+        </label>
+      
+    </div>
+    <div class="hint">Выберите все правильные ответы.</div>
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Каждый оператор VHDL завершается точкой с запятой.; Слова and, or, xor являются зарезервированными в VHDL.; Комментарий в VHDL начинается с «--» и продолжается до конца строки.; VHDL нечувствителен к регистру ключевых слов и идентификаторов.</div>
+    
+    
+    <div class="explanation">«Каждый оператор VHDL завершается точкой с запятой.» – верно
+«Слова and, or, xor являются зарезервированными в VHDL.» – верно: Они есть в полном списке (приложение А).
+«Комментарий в VHDL начинается с «--» и продолжается до конца строки.» – верно
+«VHDL нечувствителен к регистру ключевых слов и идентификаторов.» – верно
+«std_logic является зарезервированным словом VHDL.» – неверно: Это имя типа из пакета std_logic_1164.</div>
+    
+  </div>
+</article><article class="q card qtype-multi" id="q18" data-n="18" data-qtype="multi"
+         data-correct='[3]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">18.</span> Выбор всех верных утверждений (глава 2)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Выберите ВСЕ верные утверждения.</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="checkbox" name="q18" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Идентификатор может заканчиваться символом подчеркивания.</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="checkbox" name="q18" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Оператор case завершается конструкцией end switch.</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="checkbox" name="q18" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">Идентификатор может начинаться с цифры, если дальше идут буквы.</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="checkbox" name="q18" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">Каждый оператор if должен завершаться конструкцией end if.</span>
+        </label>
+      
+        <label class="opt" data-i="4">
+          <input type="checkbox" name="q18" value="4">
+          <span class="opt-letter">Д</span>
+          <span class="opt-text ">Лишняя точка с запятой в VHDL игнорируется компилятором.</span>
+        </label>
+      
+    </div>
+    <div class="hint">Выберите все правильные ответы.</div>
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Каждый оператор if должен завершаться конструкцией end if.</div>
+    
+    
+    <div class="explanation">«Каждый оператор if должен завершаться конструкцией end if.» – верно
+«Оператор case завершается конструкцией end switch.» – неверно: Используется end case.
+«Идентификатор может заканчиваться символом подчеркивания.» – неверно
+«Лишняя точка с запятой в VHDL игнорируется компилятором.» – неверно: Компилятор выдает ошибку.
+«Идентификатор может начинаться с цифры, если дальше идут буквы.» – неверно: Идентификатор начинается с буквы.</div>
+    
+  </div>
+</article><article class="q card qtype-single" id="q19" data-n="19" data-qtype="single"
+         data-correct='[1]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">19.</span> Не зарезервированное слово</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Какое из слов НЕ является зарезервированным словом VHDL и может использоваться как идентификатор?</div>
+
+  
+
+  
+
+  
+    <div class="options opts-code">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q19" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text mono">next</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q19" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text mono">std_logic</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q19" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text mono">out</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q19" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text mono">nand</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text mono">std_logic</div>
+    
+    
+    <div class="explanation">Имена типов и функций (std_logic, integer, rising_edge …) объявлены в пакетах, а не являются зарезервированными словами.</div>
+    
+  </div>
+</article><article class="q card qtype-single" id="q20" data-n="20" data-qtype="single"
+         data-correct='[1]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">20.</span> Не зарезервированное слово</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Какое из слов НЕ является зарезервированным словом VHDL и может использоваться как идентификатор?</div>
+
+  
+
+  
+
+  
+    <div class="options opts-code">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q20" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text mono">new</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q20" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text mono">integer</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q20" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text mono">component</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q20" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text mono">begin</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text mono">integer</div>
+    
+    
+    <div class="explanation">Имена типов и функций (std_logic, integer, rising_edge …) объявлены в пакетах, а не являются зарезервированными словами.</div>
+    
+  </div>
+</article><article class="q card qtype-single" id="q21" data-n="21" data-qtype="single"
+         data-correct='[2]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">21.</span> Не зарезервированное слово</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Какое из слов НЕ является зарезервированным словом VHDL и может использоваться как идентификатор?</div>
+
+  
+
+  
+
+  
+    <div class="options opts-code">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q21" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text mono">file</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q21" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text mono">report</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q21" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text mono">boolean</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q21" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text mono">while</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text mono">boolean</div>
+    
+    
+    <div class="explanation">Имена типов и функций (std_logic, integer, rising_edge …) объявлены в пакетах, а не являются зарезервированными словами.</div>
+    
+  </div>
+</article><article class="q card qtype-single" id="q22" data-n="22" data-qtype="single"
+         data-correct='[3]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">22.</span> Выбор неверного утверждения (глава 2)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Выберите НЕВЕРНОЕ утверждение.</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q22" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">VHDL нечувствителен к регистру ключевых слов и идентификаторов.</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q22" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Каждый оператор if должен завершаться конструкцией end if.</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q22" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">Комментарий в VHDL начинается с «--» и продолжается до конца строки.</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q22" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">В VHDL многострочный комментарий оформляется как /* … */.</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">В VHDL многострочный комментарий оформляется как /* … */.</div>
+    
+    
+    <div class="explanation">В VHDL (в версии книги) блочных комментариев нет.</div>
+    
+  </div>
+</article><article class="q card qtype-single" id="q23" data-n="23" data-qtype="single"
+         data-correct='[0]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">23.</span> Выбор неверного утверждения (глава 2)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Выберите НЕВЕРНОЕ утверждение.</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q23" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Идентификатор может начинаться с цифры, если дальше идут буквы.</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q23" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Комментарий в VHDL начинается с «--» и продолжается до конца строки.</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q23" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">Каждый оператор if должен завершаться конструкцией end if.</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q23" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">VHDL нечувствителен к регистру ключевых слов и идентификаторов.</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Идентификатор может начинаться с цифры, если дальше идут буквы.</div>
+    
+    
+    <div class="explanation">Идентификатор начинается с буквы.</div>
+    
+  </div>
+</article><article class="q card qtype-single" id="q24" data-n="24" data-qtype="single"
+         data-correct='[3]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">24.</span> Выбор неверного утверждения (глава 2)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Выберите НЕВЕРНОЕ утверждение.</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q24" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Каждый оператор if должен завершаться конструкцией end if.</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q24" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Комментарий в VHDL начинается с «--» и продолжается до конца строки.</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q24" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">VHDL нечувствителен к регистру ключевых слов и идентификаторов.</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q24" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">Оператор case завершается конструкцией end switch.</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Оператор case завершается конструкцией end switch.</div>
+    
+    
+    <div class="explanation">Используется end case.</div>
+    
+  </div>
+</article><article class="q card qtype-single" id="q25" data-n="25" data-qtype="single"
+         data-correct='[1]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">25.</span> Выбор верного утверждения (глава 2)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Выберите ВЕРНОЕ утверждение.</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q25" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Идентификатор может начинаться с цифры, если дальше идут буквы.</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q25" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Каждый оператор if должен завершаться конструкцией end if.</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q25" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">В VHDL многострочный комментарий оформляется как /* … */.</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q25" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">В VHDL ветвь «иначе если» записывается как else if.</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Каждый оператор if должен завершаться конструкцией end if.</div>
+    
+    
+    
+    
+  </div>
+</article><article class="q card qtype-single" id="q26" data-n="26" data-qtype="single"
+         data-correct='[3]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">26.</span> Выбор верного утверждения (глава 2)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Выберите ВЕРНОЕ утверждение.</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q26" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">В VHDL многострочный комментарий оформляется как /* … */.</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q26" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">В VHDL ветвь «иначе если» записывается как else if.</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q26" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">Идентификатор может начинаться с цифры, если дальше идут буквы.</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q26" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">Комментарий в VHDL начинается с «--» и продолжается до конца строки.</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Комментарий в VHDL начинается с «--» и продолжается до конца строки.</div>
+    
+    
+    
+    
+  </div>
+</article><article class="q card qtype-single" id="q27" data-n="27" data-qtype="single"
+         data-correct='[3]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">27.</span> Выбор верного утверждения (глава 2)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Выберите ВЕРНОЕ утверждение.</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q27" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">В VHDL многострочный комментарий оформляется как /* … */.</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q27" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Идентификатор может начинаться с цифры, если дальше идут буквы.</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q27" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">В VHDL ветвь «иначе если» записывается как else if.</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q27" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">Идентификатор не может содержать два подчеркивания подряд.</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Идентификатор не может содержать два подчеркивания подряд.</div>
+    
+    
+    
+    
+  </div>
+</article><article class="q card qtype-single" id="q28" data-n="28" data-qtype="single"
+         data-correct='[0]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">28.</span> Зарезервированное слово</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Какое из слов является зарезервированным словом VHDL (не может быть идентификатором)?</div>
+
+  
+
+  
+
+  
+    <div class="options opts-code">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q28" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text mono">abs</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q28" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text mono">bit</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q28" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text mono">signed</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q28" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text mono">numeric_std</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text mono">abs</div>
+    
+    
+    
+    
+  </div>
+</article><article class="q card qtype-single" id="q29" data-n="29" data-qtype="single"
+         data-correct='[1]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">29.</span> Зарезервированное слово</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Какое из слов является зарезервированным словом VHDL (не может быть идентификатором)?</div>
+
+  
+
+  
+
+  
+    <div class="options opts-code">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q29" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text mono">data</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q29" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text mono">alias</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q29" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text mono">falling_edge</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q29" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text mono">always</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text mono">alias</div>
+    
+    
+    
+    
+  </div>
+</article><article class="q card qtype-single" id="q30" data-n="30" data-qtype="single"
+         data-correct='[0]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">30.</span> Зарезервированное слово</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Какое из слов является зарезервированным словом VHDL (не может быть идентификатором)?</div>
+
+  
+
+  
+
+  
+    <div class="options opts-code">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q30" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text mono">and</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q30" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text mono">string</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q30" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text mono">integer</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q30" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text mono">assign</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text mono">and</div>
+    
+    
+    
+    
+  </div>
+</article><article class="q card qtype-multi" id="q31" data-n="31" data-qtype="multi"
+         data-correct='[3]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">31.</span> Все зарезервированные слова</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Отметьте ВСЕ слова, которые являются зарезервированными словами VHDL (не могут использоваться как идентификаторы).</div>
+
+  
+
+  
+
+  
+    <div class="options opts-code">
+      
+        <label class="opt" data-i="0">
+          <input type="checkbox" name="q31" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text mono">numeric_std</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="checkbox" name="q31" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text mono">integer</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="checkbox" name="q31" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text mono">endif</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="checkbox" name="q31" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text mono">in</span>
+        </label>
+      
+        <label class="opt" data-i="4">
+          <input type="checkbox" name="q31" value="4">
+          <span class="opt-letter">Д</span>
+          <span class="opt-text mono">reset</span>
+        </label>
+      
+        <label class="opt" data-i="5">
+          <input type="checkbox" name="q31" value="5">
+          <span class="opt-letter">Е</span>
+          <span class="opt-text mono">signed</span>
+        </label>
+      
+    </div>
+    <div class="hint">Выберите все правильные ответы.</div>
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text mono">in</div>
+    
+    
+    <div class="explanation">Зарезервированы: in. Не зарезервированы: reset, endif, signed, numeric_std, integer.</div>
+    
+  </div>
+</article><article class="q card qtype-multi" id="q32" data-n="32" data-qtype="multi"
+         data-correct='[1]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">32.</span> Все зарезервированные слова</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Отметьте ВСЕ слова, которые являются зарезервированными словами VHDL (не могут использоваться как идентификаторы).</div>
+
+  
+
+  
+
+  
+    <div class="options opts-code">
+      
+        <label class="opt" data-i="0">
+          <input type="checkbox" name="q32" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text mono">assign</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="checkbox" name="q32" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text mono">select</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="checkbox" name="q32" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text mono">boolean</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="checkbox" name="q32" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text mono">reg</span>
+        </label>
+      
+        <label class="opt" data-i="4">
+          <input type="checkbox" name="q32" value="4">
+          <span class="opt-letter">Д</span>
+          <span class="opt-text mono">positive</span>
+        </label>
+      
+        <label class="opt" data-i="5">
+          <input type="checkbox" name="q32" value="5">
+          <span class="opt-letter">Е</span>
+          <span class="opt-text mono">cases</span>
+        </label>
+      
+    </div>
+    <div class="hint">Выберите все правильные ответы.</div>
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text mono">select</div>
+    
+    
+    <div class="explanation">Зарезервированы: select. Не зарезервированы: reg, boolean, cases, positive, assign.</div>
+    
+  </div>
+</article><article class="q card qtype-multi" id="q33" data-n="33" data-qtype="multi"
+         data-correct='[4]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">33.</span> Все зарезервированные слова</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Отметьте ВСЕ слова, которые являются зарезервированными словами VHDL (не могут использоваться как идентификаторы).</div>
+
+  
+
+  
+
+  
+    <div class="options opts-code">
+      
+        <label class="opt" data-i="0">
+          <input type="checkbox" name="q33" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text mono">clk</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="checkbox" name="q33" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text mono">natural</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="checkbox" name="q33" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text mono">unsigned</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="checkbox" name="q33" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text mono">default</span>
+        </label>
+      
+        <label class="opt" data-i="4">
+          <input type="checkbox" name="q33" value="4">
+          <span class="opt-letter">Д</span>
+          <span class="opt-text mono">attribute</span>
+        </label>
+      
+        <label class="opt" data-i="5">
+          <input type="checkbox" name="q33" value="5">
+          <span class="opt-letter">Е</span>
+          <span class="opt-text mono">always</span>
+        </label>
+      
+    </div>
+    <div class="hint">Выберите все правильные ответы.</div>
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text mono">attribute</div>
+    
+    
+    <div class="explanation">Зарезервированы: attribute. Не зарезервированы: clk, unsigned, always, default, natural.</div>
+    
+  </div>
+</article><article class="q card qtype-single" id="q34" data-n="34" data-qtype="single"
+         data-correct='[2]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">34.</span> Найдите синтаксическую ошибку</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">В приведенном фрагменте допущена одна ошибка. Какая?</div>
+
+  
+
+  <pre class="code vhdl">proc: process (DA, DB, SW)
+begin
+    -- выбор источника
+    if (SW = &#34;00&#34;) then
+        LED &lt;= DA;
+    elseif (SW = &#34;01&#34;) then
+        LED &lt;= DB;
+    else
+        LED &lt;= &#39;0&#39;;
+    end if;
+end process proc;</pre>
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q34" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Оператор if должен закрываться конструкцией end if;</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q34" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">После условия if/elsif пропущено ключевое слово then</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q34" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">Ключевое слово «иначе если» записывается как elsif</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q34" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">Для присваивания сигнала используется «&lt;=», а не «=»</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Ключевое слово «иначе если» записывается как elsif</div>
+    
+    
+    
+    
+  </div>
+</article><article class="q card qtype-single" id="q35" data-n="35" data-qtype="single"
+         data-correct='[3]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">35.</span> Найдите синтаксическую ошибку</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">В приведенном фрагменте допущена одна ошибка. Какая?</div>
+
+  
+
+  <pre class="code vhdl">proc: process (A, B, SEL)
+begin
+    -- выбор источника
+    case SEL is
+        when &#34;00&#34; =&gt; F &lt;= A
+        when &#34;01&#34; =&gt; F &lt;= B;
+        when others =&gt; F &lt;= &#39;0&#39;;
+    end case;
+end process proc;</pre>
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q35" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">После условия if/elsif пропущено ключевое слово then</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q35" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Оператор case должен закрываться конструкцией end case;</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q35" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">Оператор if должен закрываться конструкцией end if;</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q35" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">Пропущена точка с запятой в конце оператора</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Пропущена точка с запятой в конце оператора</div>
+    
+    
+    
+    
+  </div>
+</article><article class="q card qtype-single" id="q36" data-n="36" data-qtype="single"
+         data-correct='[2]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">36.</span> Найдите синтаксическую ошибку</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">В приведенном фрагменте допущена одна ошибка. Какая?</div>
+
+  
+
+  <pre class="code vhdl">proc: process (in_a, in_b, ctrl)
+begin
+    -- выбор источника
+    if (ctrl = &#34;00&#34;) then
+        res &lt;= in_a;
+    elsif (ctrl = &#34;01&#34;) then
+        res &lt;= in_b;
+    else
+        res &lt;= &#39;0&#39;;
+    endif;
+end process proc;</pre>
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q36" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Пропущена точка с запятой в конце оператора</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q36" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Комментарий в VHDL начинается с «--», а не с «//»</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q36" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">Оператор if должен закрываться конструкцией end if;</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q36" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">После условия if/elsif пропущено ключевое слово then</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Оператор if должен закрываться конструкцией end if;</div>
+    
+    
+    
+    
+  </div>
+</article><article class="q card qtype-truefalse" id="q37" data-n="37" data-qtype="truefalse"
+         data-correct='[0]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">37.</span> Верно/неверно (глава 2)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Верно ли утверждение?
+«Каждый оператор if должен завершаться конструкцией end if.»</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q37" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Верно</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q37" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Неверно</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Верно</div>
+    
+    
+    <div class="explanation">Утверждение верно.</div>
+    
+  </div>
+</article><article class="q card qtype-truefalse" id="q38" data-n="38" data-qtype="truefalse"
+         data-correct='[1]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">38.</span> Верно/неверно (глава 2)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Верно ли утверждение?
+«Идентификатор может начинаться с цифры, если дальше идут буквы.»</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q38" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Верно</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q38" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Неверно</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Неверно</div>
+    
+    
+    <div class="explanation">Идентификатор начинается с буквы.</div>
+    
+  </div>
+</article><article class="q card qtype-truefalse" id="q39" data-n="39" data-qtype="truefalse"
+         data-correct='[1]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">39.</span> Верно/неверно (глава 2)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Верно ли утверждение?
+«В VHDL многострочный комментарий оформляется как /* … */.»</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q39" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Верно</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q39" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Неверно</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Неверно</div>
+    
+    
+    <div class="explanation">В VHDL (в версии книги) блочных комментариев нет.</div>
+    
+  </div>
+</article>
+    </div>
+    <nav class="pager">
+      <a class="btn" href="chapter01.html">← Глава 1</a>
+      <a class="btn" href="chapter03.html">Глава 3 →</a>
+    </nav>
+  </div>
+</div>
+
+</main>
+<footer class="footer">Задания для самопроверки к книге «VHDL без ограничений»</footer>
+<script src="app.js"></script>
+<script>initTest();</script>
+</body>
+</html>

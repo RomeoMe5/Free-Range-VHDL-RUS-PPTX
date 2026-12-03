@@ -1,0 +1,55 @@
+/* Упрощенный вид сайта для читателей (поверх style.css) */
+:root { --bg: #fff; --line: #e6e8ec; --accent-soft: #f2f4f8; }
+body { background: var(--bg); }
+
+.topbar { position: static; padding: 14px 28px; border-bottom: 1px solid var(--line); }
+.brand { font-size: 15px; font-weight: 600; }
+.container { max-width: 1080px; }
+h1 { font-size: 24px; font-weight: 600; }
+.lead { color: var(--muted); margin: -8px 0 24px; }
+.container > .btn:first-child { margin-top: 4px; }
+.home { max-width: 720px; margin: 16px auto 0; }
+.footer { border-top: 1px solid var(--line); margin-top: 24px; }
+
+/* список глав */
+.chapters { list-style: none; padding: 0; margin: 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.chapters li + li { border-top: 1px solid var(--line); }
+.chapters a { display: flex; gap: 14px; align-items: baseline; padding: 13px 20px; color: var(--ink); }
+.chapters a:hover { text-decoration: none; background: #fafbfc; }
+.chapters a:hover .ch-title { color: var(--accent); }
+.ch-n { width: 22px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ch-title { flex: 1; }
+.ch-count { color: var(--muted); font-size: 13px; }
+
+/* задания */
+@media (min-width: 901px) { .test-layout { grid-template-columns: 200px 1fr; gap: 32px; } }
+.questions { gap: 0; }
+.q.card { border: none; border-left: none; border-radius: 0; padding: 22px 0; margin: 0; background: none;
+  border-bottom: 1px solid var(--line); }
+.q-head { align-items: baseline; justify-content: space-between; }
+.q-title { font-weight: 600; }
+.num { width: auto; height: auto; border-radius: 0; background: none; color: var(--muted); display: inline; font-weight: 600; }
+.q-text { margin: 8px 0 12px; }
+
+.opt { border-color: var(--line); }
+.opt:hover { border-color: #c5cad3; background: #fafbfc; }
+.opt.is-checked { border-color: #9aa3b2; background: var(--accent-soft); }
+.opt-letter { font-weight: 600; }
+.opt.opt-correct { border-color: var(--ok); background: var(--ok-soft); }
+.opt.opt-wrong { border-color: var(--bad); background: var(--bad-soft); }
+
+.q-actions .btn.primary { background: var(--ink); border-color: var(--ink); }
+.answer-block { background: #f7f8fa; border: none; }
+.answer-label { color: var(--muted); }
+.explanation { border-top-color: var(--line); }
+
+/* боковая панель */
+.test-side { position: sticky; top: 20px; }
+.test-side .sticky { position: static; }
+@media (max-width: 900px) { .test-side { position: static; } }
+.score { margin-top: 0; }
+.bar span { background: var(--ink); }
+.qnav a { border-radius: 4px; }
+.qnav a.answered { background: var(--accent-soft); border-color: #9aa3b2; }
+
+.pager { display: flex; justify-content: space-between; gap: 16px; padding: 24px 0 8px; font-size: 14px; }

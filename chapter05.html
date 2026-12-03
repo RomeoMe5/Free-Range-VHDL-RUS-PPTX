@@ -1,0 +1,1587 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Глава 5. Стандартные модели: поведенческий стиль – Задания к книге «VHDL без ограничений»</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">VHDL · задания к книге</a>
+</header>
+<main class="container">
+  
+<a class="btn small" href="index.html">← Все главы</a>
+<h1>Глава 5. Стандартные модели: поведенческий стиль</h1>
+<div class="test-layout">
+  <aside class="test-side">
+    <div class="sticky">
+      <div class="score" id="score">Отвечено: 0 / 24</div>
+      <div class="qnav" id="qnav">
+        <a href="#q1" data-n="1">1</a><a href="#q2" data-n="2">2</a><a href="#q3" data-n="3">3</a><a href="#q4" data-n="4">4</a><a href="#q5" data-n="5">5</a><a href="#q6" data-n="6">6</a><a href="#q7" data-n="7">7</a><a href="#q8" data-n="8">8</a><a href="#q9" data-n="9">9</a><a href="#q10" data-n="10">10</a><a href="#q11" data-n="11">11</a><a href="#q12" data-n="12">12</a><a href="#q13" data-n="13">13</a><a href="#q14" data-n="14">14</a><a href="#q15" data-n="15">15</a><a href="#q16" data-n="16">16</a><a href="#q17" data-n="17">17</a><a href="#q18" data-n="18">18</a><a href="#q19" data-n="19">19</a><a href="#q20" data-n="20">20</a><a href="#q21" data-n="21">21</a><a href="#q22" data-n="22">22</a><a href="#q23" data-n="23">23</a><a href="#q24" data-n="24">24</a>
+      </div>
+      <div class="btn-col">
+        <button class="btn" id="check-all">Проверить все</button>
+        <button class="btn" id="reset-all">Сбросить ответы</button>
+      </div>
+    </div>
+  </aside>
+  <div>
+    <div class="questions">
+      <article class="q card qtype-single" id="q1" data-n="1" data-qtype="single"
+         data-correct='[1]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">1.</span> Несколько присваиваний сигналу в процессе</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Какое значение будет присвоено сигналу F после выполнения процесса при A = &#39;0&#39;, B = &#39;0&#39;?</div>
+
+  
+
+  <pre class="code vhdl">proc: process (A, B)
+    begin
+        F &lt;= &#39;0&#39;;
+        F &lt;= A xor B;
+        F &lt;= A or B;
+    end process proc;</pre>
+
+  
+    <div class="options opts-code">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q1" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text mono">&#39;1&#39;</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q1" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text mono">&#39;0&#39;</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text mono">&#39;0&#39;</div>
+    
+    
+    <div class="explanation">Присваивания сигналу внутри процесса планируются; после завершения процесса действует последнее выполненное присваивание.</div>
+    
+  </div>
+</article><article class="q card qtype-single" id="q2" data-n="2" data-qtype="single"
+         data-correct='[1]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">2.</span> Несколько присваиваний сигналу в процессе</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Какое значение будет присвоено сигналу F после выполнения процесса при A = &#39;1&#39;, B = &#39;1&#39;?</div>
+
+  
+
+  <pre class="code vhdl">proc: process (A, B)
+    begin
+        F &lt;= &#39;0&#39;;
+        if (A = &#39;1&#39;) then
+            F &lt;= &#39;0&#39;;
+        else
+            F &lt;= not A;
+        end if;
+        if (A = &#39;1&#39;) then
+            F &lt;= A and B;
+        end if;
+    end process proc;</pre>
+
+  
+    <div class="options opts-code">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q2" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text mono">&#39;0&#39;</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q2" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text mono">&#39;1&#39;</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text mono">&#39;1&#39;</div>
+    
+    
+    <div class="explanation">Присваивания сигналу внутри процесса планируются; после завершения процесса действует последнее выполненное присваивание.</div>
+    
+  </div>
+</article><article class="q card qtype-single" id="q3" data-n="3" data-qtype="single"
+         data-correct='[1]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">3.</span> Несколько присваиваний сигналу в процессе</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Какое значение будет присвоено сигналу F после выполнения процесса при A = &#39;1&#39;, B = &#39;1&#39;?</div>
+
+  
+
+  <pre class="code vhdl">proc: process (A, B)
+    begin
+        F &lt;= &#39;0&#39;;
+        if (B = &#39;1&#39;) then
+            F &lt;= A and B;
+        else
+            F &lt;= &#39;1&#39;;
+        end if;
+        if (B = &#39;1&#39;) then
+            F &lt;= not A;
+        else
+            F &lt;= B;
+        end if;
+    end process proc;</pre>
+
+  
+    <div class="options opts-code">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q3" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text mono">&#39;1&#39;</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q3" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text mono">&#39;0&#39;</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text mono">&#39;0&#39;</div>
+    
+    
+    <div class="explanation">Присваивания сигналу внутри процесса планируются; после завершения процесса действует последнее выполненное присваивание.</div>
+    
+  </div>
+</article><article class="q card qtype-multi" id="q4" data-n="4" data-qtype="multi"
+         data-correct='[0, 2, 4]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">4.</span> Выбор всех верных утверждений (глава 5)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Выберите ВСЕ верные утверждения.</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="checkbox" name="q4" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Оператор process является параллельным оператором.</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="checkbox" name="q4" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Поведенческий стиль описывает схему на уровне отдельных логических элементов.</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="checkbox" name="q4" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">Несколько процессов одной архитектуры выполняются параллельно.</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="checkbox" name="q4" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">Оператор if можно использовать вне процесса.</span>
+        </label>
+      
+        <label class="opt" data-i="4">
+          <input type="checkbox" name="q4" value="4">
+          <span class="opt-letter">Д</span>
+          <span class="opt-text ">Операторы if и case можно вкладывать друг в друга.</span>
+        </label>
+      
+    </div>
+    <div class="hint">Выберите все правильные ответы.</div>
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Несколько процессов одной архитектуры выполняются параллельно.; Оператор process является параллельным оператором.; Операторы if и case можно вкладывать друг в друга.</div>
+    
+    
+    <div class="explanation">«Несколько процессов одной архитектуры выполняются параллельно.» – верно
+«Оператор process является параллельным оператором.» – верно
+«Операторы if и case можно вкладывать друг в друга.» – верно
+«Поведенческий стиль описывает схему на уровне отдельных логических элементов.» – неверно: Это потоковый стиль.
+«Оператор if можно использовать вне процесса.» – неверно: if – последовательный оператор.</div>
+    
+  </div>
+</article><article class="q card qtype-multi" id="q5" data-n="5" data-qtype="multi"
+         data-correct='[1, 2]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">5.</span> Выбор всех верных утверждений (глава 5)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Выберите ВСЕ верные утверждения.</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="checkbox" name="q5" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Ветвь else в операторе if обязательна.</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="checkbox" name="q5" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Процесс запускается при изменении любого сигнала из списка чувствительности.</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="checkbox" name="q5" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">Оператор case – последовательный аналог выборочного присваивания сигнала.</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="checkbox" name="q5" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">Метка процесса обязательна.</span>
+        </label>
+      
+        <label class="opt" data-i="4">
+          <input type="checkbox" name="q5" value="4">
+          <span class="opt-letter">Д</span>
+          <span class="opt-text ">Оператор if можно использовать вне процесса.</span>
+        </label>
+      
+    </div>
+    <div class="hint">Выберите все правильные ответы.</div>
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Оператор case – последовательный аналог выборочного присваивания сигнала.; Процесс запускается при изменении любого сигнала из списка чувствительности.</div>
+    
+    
+    <div class="explanation">«Оператор case – последовательный аналог выборочного присваивания сигнала.» – верно
+«Процесс запускается при изменении любого сигнала из списка чувствительности.» – верно
+«Метка процесса обязательна.» – неверно: Метка необязательна, но рекомендуется.
+«Оператор if можно использовать вне процесса.» – неверно: if – последовательный оператор.
+«Ветвь else в операторе if обязательна.» – неверно: Она необязательна (но без нее может возникнуть память).</div>
+    
+  </div>
+</article><article class="q card qtype-multi" id="q6" data-n="6" data-qtype="multi"
+         data-correct='[3]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">6.</span> Выбор всех верных утверждений (глава 5)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Выберите ВСЕ верные утверждения.</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="checkbox" name="q6" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Оператор if можно использовать вне процесса.</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="checkbox" name="q6" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Метка процесса обязательна.</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="checkbox" name="q6" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">Ветвь else в операторе if обязательна.</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="checkbox" name="q6" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">Несколько процессов одной архитектуры выполняются параллельно.</span>
+        </label>
+      
+        <label class="opt" data-i="4">
+          <input type="checkbox" name="q6" value="4">
+          <span class="opt-letter">Д</span>
+          <span class="opt-text ">Лучше реализовать всю логику устройства в одном большом процессе.</span>
+        </label>
+      
+    </div>
+    <div class="hint">Выберите все правильные ответы.</div>
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Несколько процессов одной архитектуры выполняются параллельно.</div>
+    
+    
+    <div class="explanation">«Несколько процессов одной архитектуры выполняются параллельно.» – верно
+«Ветвь else в операторе if обязательна.» – неверно: Она необязательна (но без нее может возникнуть память).
+«Метка процесса обязательна.» – неверно: Метка необязательна, но рекомендуется.
+«Лучше реализовать всю логику устройства в одном большом процессе.» – неверно
+«Оператор if можно использовать вне процесса.» – неверно: if – последовательный оператор.</div>
+    
+  </div>
+</article><article class="q card qtype-single" id="q7" data-n="7" data-qtype="single"
+         data-correct='[0]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">7.</span> Мультиплексор 8:1 со входом разрешения</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Какое значение будет на выходе F_CTRL при CE = &#39;1&#39;, SEL = &#34;000&#34;, Data_in = &#34;00000101&#34;?</div>
+
+  
+
+  <pre class="code vhdl">library IEEE;
+use IEEE.std_logic_1164.all;
+
+entity mux_8t1 is
+    port ( Data_in : in  std_logic_vector(7 downto 0);
+           SEL     : in  std_logic_vector(2 downto 0);
+           CE      : in  std_logic;
+           F_CTRL  : out std_logic);
+end mux_8t1;
+
+architecture arch of mux_8t1 is
+begin
+    my_mux: process (Data_in, SEL, CE)
+    begin
+        if (CE = &#39;1&#39;) then
+            case SEL is
+                when &#34;000&#34; =&gt; F_CTRL &lt;= Data_in(0);
+                when &#34;001&#34; =&gt; F_CTRL &lt;= Data_in(1);
+                when &#34;010&#34; =&gt; F_CTRL &lt;= Data_in(2);
+                when &#34;011&#34; =&gt; F_CTRL &lt;= Data_in(3);
+                when &#34;100&#34; =&gt; F_CTRL &lt;= Data_in(4);
+                when &#34;101&#34; =&gt; F_CTRL &lt;= Data_in(5);
+                when &#34;110&#34; =&gt; F_CTRL &lt;= Data_in(6);
+                when &#34;111&#34; =&gt; F_CTRL &lt;= Data_in(7);
+                when others =&gt; F_CTRL &lt;= &#39;0&#39;;
+            end case;
+        else
+            F_CTRL &lt;= &#39;0&#39;;
+        end if;
+    end process my_mux;
+end arch;</pre>
+
+  
+    <div class="options opts-code">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q7" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text mono">&#39;1&#39;</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q7" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text mono">&#39;0&#39;</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text mono">&#39;1&#39;</div>
+    
+    
+    <div class="explanation">Мультиплексор разрешен (активный уровень CE – высокий).</div>
+    
+  </div>
+</article><article class="q card qtype-single" id="q8" data-n="8" data-qtype="single"
+         data-correct='[0]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">8.</span> Мультиплексор 8:1 со входом разрешения</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Какое значение будет на выходе F_CTRL при CE = &#39;0&#39;, SEL = &#34;101&#34;, Data_in = &#34;00000001&#34;?</div>
+
+  
+
+  <pre class="code vhdl">library IEEE;
+use IEEE.std_logic_1164.all;
+
+entity mux_8t1 is
+    port ( Data_in : in  std_logic_vector(7 downto 0);
+           SEL     : in  std_logic_vector(2 downto 0);
+           CE      : in  std_logic;
+           F_CTRL  : out std_logic);
+end mux_8t1;
+
+architecture arch of mux_8t1 is
+begin
+    my_mux: process (Data_in, SEL, CE)
+    begin
+        if (CE = &#39;1&#39;) then
+            if (SEL = &#34;111&#34;) then F_CTRL &lt;= Data_in(7);
+            elsif (SEL = &#34;110&#34;) then F_CTRL &lt;= Data_in(6);
+            elsif (SEL = &#34;101&#34;) then F_CTRL &lt;= Data_in(5);
+            elsif (SEL = &#34;100&#34;) then F_CTRL &lt;= Data_in(4);
+            elsif (SEL = &#34;011&#34;) then F_CTRL &lt;= Data_in(3);
+            elsif (SEL = &#34;010&#34;) then F_CTRL &lt;= Data_in(2);
+            elsif (SEL = &#34;001&#34;) then F_CTRL &lt;= Data_in(1);
+            elsif (SEL = &#34;000&#34;) then F_CTRL &lt;= Data_in(0);
+            else F_CTRL &lt;= &#39;0&#39;;
+            end if;
+        else
+            F_CTRL &lt;= &#39;0&#39;;
+        end if;
+    end process my_mux;
+end arch;</pre>
+
+  
+    <div class="options opts-code">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q8" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text mono">&#39;0&#39;</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q8" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text mono">&#39;1&#39;</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text mono">&#39;0&#39;</div>
+    
+    
+    <div class="explanation">Мультиплексор запрещен – выход обнулен (активный уровень CE – высокий).</div>
+    
+  </div>
+</article><article class="q card qtype-single" id="q9" data-n="9" data-qtype="single"
+         data-correct='[0]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">9.</span> Мультиплексор 8:1 со входом разрешения</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Какое значение будет на выходе F_CTRL при CE = &#39;0&#39;, SEL = &#34;010&#34;, Data_in = &#34;00000111&#34;?</div>
+
+  
+
+  <pre class="code vhdl">library IEEE;
+use IEEE.std_logic_1164.all;
+
+entity mux_8t1 is
+    port ( Data_in : in  std_logic_vector(7 downto 0);
+           SEL     : in  std_logic_vector(2 downto 0);
+           CE      : in  std_logic;
+           F_CTRL  : out std_logic);
+end mux_8t1;
+
+architecture arch of mux_8t1 is
+begin
+    my_mux: process (Data_in, SEL, CE)
+    begin
+        if (CE = &#39;0&#39;) then
+            if (SEL = &#34;111&#34;) then F_CTRL &lt;= Data_in(7);
+            elsif (SEL = &#34;110&#34;) then F_CTRL &lt;= Data_in(6);
+            elsif (SEL = &#34;101&#34;) then F_CTRL &lt;= Data_in(5);
+            elsif (SEL = &#34;100&#34;) then F_CTRL &lt;= Data_in(4);
+            elsif (SEL = &#34;011&#34;) then F_CTRL &lt;= Data_in(3);
+            elsif (SEL = &#34;010&#34;) then F_CTRL &lt;= Data_in(2);
+            elsif (SEL = &#34;001&#34;) then F_CTRL &lt;= Data_in(1);
+            elsif (SEL = &#34;000&#34;) then F_CTRL &lt;= Data_in(0);
+            else F_CTRL &lt;= &#39;0&#39;;
+            end if;
+        else
+            F_CTRL &lt;= &#39;0&#39;;
+        end if;
+    end process my_mux;
+end arch;</pre>
+
+  
+    <div class="options opts-code">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q9" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text mono">&#39;1&#39;</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q9" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text mono">&#39;0&#39;</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text mono">&#39;1&#39;</div>
+    
+    
+    <div class="explanation">Мультиплексор разрешен (активный уровень CE – низкий).</div>
+    
+  </div>
+</article><article class="q card qtype-single" id="q10" data-n="10" data-qtype="single"
+         data-correct='[0]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">10.</span> Выбор неверного утверждения (глава 5)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Выберите НЕВЕРНОЕ утверждение.</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q10" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Поведенческий стиль описывает схему на уровне отдельных логических элементов.</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q10" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Оператор case – последовательный аналог выборочного присваивания сигнала.</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q10" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">Оператор process является параллельным оператором.</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q10" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">Процесс запускается при изменении любого сигнала из списка чувствительности.</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Поведенческий стиль описывает схему на уровне отдельных логических элементов.</div>
+    
+    
+    <div class="explanation">Это потоковый стиль.</div>
+    
+  </div>
+</article><article class="q card qtype-single" id="q11" data-n="11" data-qtype="single"
+         data-correct='[2]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">11.</span> Выбор неверного утверждения (глава 5)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Выберите НЕВЕРНОЕ утверждение.</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q11" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Оператор process является параллельным оператором.</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q11" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Процесс запускается при изменении любого сигнала из списка чувствительности.</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q11" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">Лучше реализовать всю логику устройства в одном большом процессе.</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q11" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">Оператор case – последовательный аналог выборочного присваивания сигнала.</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Лучше реализовать всю логику устройства в одном большом процессе.</div>
+    
+    
+    
+    
+  </div>
+</article><article class="q card qtype-single" id="q12" data-n="12" data-qtype="single"
+         data-correct='[1]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">12.</span> Выбор неверного утверждения (глава 5)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Выберите НЕВЕРНОЕ утверждение.</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q12" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Оператор case – последовательный аналог выборочного присваивания сигнала.</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q12" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Оператор if можно использовать вне процесса.</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q12" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">Оператор process является параллельным оператором.</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q12" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">Процесс запускается при изменении любого сигнала из списка чувствительности.</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Оператор if можно использовать вне процесса.</div>
+    
+    
+    <div class="explanation">if – последовательный оператор.</div>
+    
+  </div>
+</article><article class="q card qtype-single" id="q13" data-n="13" data-qtype="single"
+         data-correct='[3]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">13.</span> Выбор верного утверждения (глава 5)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Выберите ВЕРНОЕ утверждение.</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q13" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Поведенческий стиль описывает схему на уровне отдельных логических элементов.</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q13" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Ветвь else в операторе if обязательна.</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q13" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">Метка процесса обязательна.</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q13" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">Операторы if и case можно вкладывать друг в друга.</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Операторы if и case можно вкладывать друг в друга.</div>
+    
+    
+    
+    
+  </div>
+</article><article class="q card qtype-single" id="q14" data-n="14" data-qtype="single"
+         data-correct='[3]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">14.</span> Выбор верного утверждения (глава 5)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Выберите ВЕРНОЕ утверждение.</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q14" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Ветвь else в операторе if обязательна.</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q14" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Поведенческий стиль описывает схему на уровне отдельных логических элементов.</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q14" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">Метка процесса обязательна.</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q14" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">Процесс запускается при изменении любого сигнала из списка чувствительности.</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Процесс запускается при изменении любого сигнала из списка чувствительности.</div>
+    
+    
+    
+    
+  </div>
+</article><article class="q card qtype-single" id="q15" data-n="15" data-qtype="single"
+         data-correct='[2]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">15.</span> Выбор верного утверждения (глава 5)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Выберите ВЕРНОЕ утверждение.</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q15" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Метка процесса обязательна.</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q15" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Поведенческий стиль описывает схему на уровне отдельных логических элементов.</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q15" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">Несколько процессов одной архитектуры выполняются параллельно.</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q15" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">Ветвь else в операторе if обязательна.</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Несколько процессов одной архитектуры выполняются параллельно.</div>
+    
+    
+    
+    
+  </div>
+</article><article class="q card qtype-single" id="q16" data-n="16" data-qtype="single"
+         data-correct='[2]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">16.</span> Список чувствительности комбинационного процесса</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Какой список чувствительности следует указать в процессе, чтобы он корректно описывал комбинационную логику (без лишних сигналов)?</div>
+
+  
+
+  <pre class="code vhdl">architecture if_arch of my_ex is
+begin
+    func_proc: process( ? )
+    begin
+        if (A = &#39;1&#39; and B = &#39;0&#39;) then
+            F &lt;= &#39;1&#39;;
+        elsif (A = &#39;0&#39; and B = &#39;1&#39;) then
+            F &lt;= &#39;1&#39;;
+        else
+            F &lt;= &#39;0&#39;;
+        end if;
+    end process func_proc;
+end if_arch;</pre>
+
+  
+    <div class="options opts-code">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q16" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text mono">(A)</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q16" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text mono">(A, B, F)</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q16" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text mono">(A, B)</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q16" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text mono">(CLK)</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text mono">(A, B)</div>
+    
+    
+    <div class="explanation">В список включают все сигналы, которые процесс читает; выходы и не используемые сигналы не включают.</div>
+    
+  </div>
+</article><article class="q card qtype-single" id="q17" data-n="17" data-qtype="single"
+         data-correct='[3]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">17.</span> Список чувствительности комбинационного процесса</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Какой список чувствительности следует указать в процессе, чтобы он корректно описывал комбинационную логику (без лишних сигналов)?</div>
+
+  
+
+  <pre class="code vhdl">architecture case_arch of my_ex is
+    signal ins : std_logic_vector(3 downto 0);
+begin
+    ins &lt;= A &amp; B &amp; C &amp; D;
+    func_proc: process( ? )
+    begin
+        case ins is
+            when &#34;0000&#34; | &#34;0010&#34; | &#34;0011&#34; | &#34;0100&#34; | &#34;0101&#34; | &#34;0110&#34; | &#34;0111&#34; | &#34;1000&#34; | &#34;1001&#34; | &#34;1010&#34; | &#34;1011&#34; =&gt; F &lt;= &#39;1&#39;;
+            when others =&gt; F &lt;= &#39;0&#39;;
+        end case;
+    end process func_proc;
+end case_arch;</pre>
+
+  
+    <div class="options opts-code">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q17" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text mono">(CLK)</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q17" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text mono">(A, B, C, D)</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q17" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text mono">(ins, F)</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q17" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text mono">(ins)</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text mono">(ins)</div>
+    
+    
+    <div class="explanation">В список включают все сигналы, которые процесс читает; выходы и не используемые сигналы не включают.</div>
+    
+  </div>
+</article><article class="q card qtype-single" id="q18" data-n="18" data-qtype="single"
+         data-correct='[1]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">18.</span> Список чувствительности комбинационного процесса</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Какой список чувствительности следует указать в процессе, чтобы он корректно описывал комбинационную логику (без лишних сигналов)?</div>
+
+  
+
+  <pre class="code vhdl">architecture if_arch of my_ex is
+begin
+    func_proc: process( ? )
+    begin
+        if (C = &#39;0&#39;) then
+            F &lt;= &#39;1&#39;;
+        else
+            F &lt;= &#39;0&#39;;
+        end if;
+    end process func_proc;
+end if_arch;</pre>
+
+  
+    <div class="options opts-code">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q18" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text mono">(C, F)</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q18" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text mono">(C)</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q18" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text mono">(C, CLK)</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q18" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text mono">(CLK)</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text mono">(C)</div>
+    
+    
+    <div class="explanation">В список включают все сигналы, которые процесс читает; выходы и не используемые сигналы не включают.</div>
+    
+  </div>
+</article><article class="q card qtype-single" id="q19" data-n="19" data-qtype="single"
+         data-correct='[0]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">19.</span> Параллельные и последовательные аналоги</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Какой оператор является последовательным аналогом параллельного оператора when … else?</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q19" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">if</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q19" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">case</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q19" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">loop</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q19" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">generate</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">if</div>
+    
+    
+    
+    
+  </div>
+</article><article class="q card qtype-single" id="q20" data-n="20" data-qtype="single"
+         data-correct='[1]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">20.</span> Параллельные и последовательные аналоги</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Какой параллельный оператор является аналогом последовательного оператора if?</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q20" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">with … select</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q20" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">when … else</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q20" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">process</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q20" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">port map</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">when … else</div>
+    
+    
+    
+    
+  </div>
+</article><article class="q card qtype-single" id="q21" data-n="21" data-qtype="single"
+         data-correct='[2]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">21.</span> Параллельные и последовательные аналоги</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Какой оператор является последовательным аналогом параллельного оператора with … select?</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q21" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">generate</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q21" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">loop</span>
+        </label>
+      
+        <label class="opt" data-i="2">
+          <input type="radio" name="q21" value="2">
+          <span class="opt-letter">В</span>
+          <span class="opt-text ">case</span>
+        </label>
+      
+        <label class="opt" data-i="3">
+          <input type="radio" name="q21" value="3">
+          <span class="opt-letter">Г</span>
+          <span class="opt-text ">if</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">case</div>
+    
+    
+    
+    
+  </div>
+</article><article class="q card qtype-truefalse" id="q22" data-n="22" data-qtype="truefalse"
+         data-correct='[0]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">22.</span> Верно/неверно (глава 5)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Верно ли утверждение?
+«Процесс запускается при изменении любого сигнала из списка чувствительности.»</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q22" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Верно</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q22" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Неверно</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Верно</div>
+    
+    
+    <div class="explanation">Утверждение верно.</div>
+    
+  </div>
+</article><article class="q card qtype-truefalse" id="q23" data-n="23" data-qtype="truefalse"
+         data-correct='[1]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">23.</span> Верно/неверно (глава 5)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Верно ли утверждение?
+«Поведенческий стиль описывает схему на уровне отдельных логических элементов.»</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q23" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Верно</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q23" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Неверно</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Неверно</div>
+    
+    
+    <div class="explanation">Это потоковый стиль.</div>
+    
+  </div>
+</article><article class="q card qtype-truefalse" id="q24" data-n="24" data-qtype="truefalse"
+         data-correct='[0]' data-accept='[]'>
+  <div class="q-head">
+    <div class="q-title"><span class="num">24.</span> Верно/неверно (глава 5)</div>
+    <span class="q-status"></span>
+  </div>
+
+  <div class="q-text">Верно ли утверждение?
+«Операторы if и case можно вкладывать друг в друга.»</div>
+
+  
+
+  
+
+  
+    <div class="options ">
+      
+        <label class="opt" data-i="0">
+          <input type="radio" name="q24" value="0">
+          <span class="opt-letter">А</span>
+          <span class="opt-text ">Верно</span>
+        </label>
+      
+        <label class="opt" data-i="1">
+          <input type="radio" name="q24" value="1">
+          <span class="opt-letter">Б</span>
+          <span class="opt-text ">Неверно</span>
+        </label>
+      
+    </div>
+    
+  
+
+  <div class="q-actions">
+    
+      <button class="btn small primary" data-act="check">Проверить</button>
+    
+    <button class="btn small" data-act="reveal">Показать ответ</button>
+    <button class="btn small hidden" data-act="retry" title="Сбросить ответ и ответить еще раз">↺ Ответить заново</button>
+  </div>
+
+  <div class="answer-block hidden">
+    <div class="answer-label">Правильный ответ</div>
+    
+      <div class="answer-text ">Верно</div>
+    
+    
+    <div class="explanation">Утверждение верно.</div>
+    
+  </div>
+</article>
+    </div>
+    <nav class="pager">
+      <a class="btn" href="chapter04.html">← Глава 4</a>
+      <a class="btn" href="chapter06.html">Глава 6 →</a>
+    </nav>
+  </div>
+</div>
+
+</main>
+<footer class="footer">Задания для самопроверки к книге «VHDL без ограничений»</footer>
+<script src="app.js"></script>
+<script>initTest();</script>
+</body>
+</html>
